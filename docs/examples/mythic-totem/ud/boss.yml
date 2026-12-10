@@ -1,0 +1,33 @@
+powers:
+  on-flow-ready:
+    abilities:
+      register_altar:
+        type: room_totem
+        totem:
+          mode: VERTICAL
+          layout: ['B', 'A']
+          explains:
+            A: 'minecraft:copper_block'
+            B: 'minecraft:amethyst_block'
+        signal: totem-lit
+        slots:
+          totem_base: COPPER_BLOCK
+          totem_top: AMETHYST_BLOCK
+  on-flow-signal-totem-lit:
+    abilities:
+      wave:
+        type: room_spawn
+        seed: totem-boss
+      fight:
+        type: room_stage
+        stage: fighting
+        label: '&cThe totem has awakened the guardian'
+  on-flow-tick:
+    conditions:
+      cleared:
+        type: room_check
+        checks: ['stage:fighting', encounter-finished]
+    abilities:
+      finish:
+        type: room_finish
+        unlock: true

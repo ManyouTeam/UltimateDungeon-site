@@ -1,0 +1,12 @@
+mode: VERTICAL
+disappear: false
+layout:
+  - 'B'
+  - 'A'
+explains:
+  A: 'minecraft:copper_block'
+  B: 'minecraft:amethyst_block'
+conditions:
+  placement:
+    type: trigger
+    event: BlockPlaceEvent

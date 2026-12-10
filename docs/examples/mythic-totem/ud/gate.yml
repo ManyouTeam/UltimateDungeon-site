@@ -1,0 +1,29 @@
+powers:
+  on-flow-ready:
+    abilities:
+      lock_vault:
+        type: room_world
+        operation: CONNECTOR
+        connector: vault
+        mode: CLOSE
+      register_altar:
+        type: room_totem
+        totem:
+          mode: VERTICAL
+          layout: ['B', 'A']
+          explains:
+            A: 'minecraft:copper_block'
+            B: 'minecraft:amethyst_block'
+        signal: totem-lit
+        slots:
+          totem_base: COPPER_BLOCK
+          totem_top: AMETHYST_BLOCK
+  on-flow-signal-totem-lit:
+    abilities:
+      open_vault:
+        type: room_world
+        operation: CONNECTOR
+        connector: vault
+        mode: OPEN
+      finish:
+        type: room_finish

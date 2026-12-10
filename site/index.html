@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UltimateDungeon 是面向 Paper / Spigot 的 Minecraft 程序化地牢副本插件。探索随机生成的地牢，完成任务，带着战利品撤离。">
+<meta name="theme-color" content="#14101e">
+<title>UltimateDungeon — Minecraft 程序化地牢副本插件</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="en" href="en.html">
+<script src="language.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到内容</a>
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="icon.png" width="40" height="40" alt=""><span>UltimateDungeon</span></a>
+    <nav aria-label="站点导航"><a href="#features">插件特点</a><a href="#expeditions">副本示例</a><a href="cn_docs/index.html">中文文档</a><span class="nav-start" aria-disabled="true">下载</span><a class="language-switch" data-language-switch href="en.html?lang=en" lang="en" hreflang="en">English</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div class="hero-art" aria-hidden="true"><div class="hero-icon"><img src="icon.png" width="64" height="64" alt=""></div></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="tag"><span class="rune" aria-hidden="true"></span>ULTIMATEDUNGEON</p>
+      <h1 id="title">搜打撤随机肉鸽地牢，<span>一个插件撑起<wbr><span class="title-phrase">全服核心玩法。</span></span></h1>
+      <p class="hero-desc"><strong>UltimateDungeon</strong> 是一款面向 Paper / Spigot 的搜打撤肉鸽地牢插件。搭配你设计的局外养成，搜打撤就能成为全服的核心玩法。<strong>0 前置插件依赖</strong>，无需 FAWE 或 PacketEvents 即可运行核心玩法。内置 <strong>苔井矿谷</strong> 和 <strong>灰垣旧城</strong>，安装即可开本；也能通过内容包持续创建全新的地牢，不受内置两套的限制。</p>
+      <ul class="hero-badges" aria-label="核心功能">
+        <li><i class="sprite bolt-icon" aria-hidden="true"></i>0 依赖开箱即跑</li><li><i class="sprite dice-icon" aria-hidden="true"></i>全维度肉鸽随机</li><li><i class="sprite chest-icon" aria-hidden="true"></i>搜打撤背包与撤离</li><li><i class="sprite grid-icon" aria-hidden="true"></i>分帧建图，平滑写入</li><li><i class="sprite scroll-icon" aria-hidden="true"></i>内容包数据驱动</li>
+      </ul>
+      <div class="actions"><a class="button primary" href="#get"><i class="sprite key-icon" aria-hidden="true"></i>立即获取</a><a class="button secondary" href="#expeditions"><i class="sprite map-icon" aria-hidden="true"></i>浏览内置地牢</a></div>
+    </div>
+  </div>
+</section>
+<div class="platform">
+ <div class="wrap platform-inner">
+  <p><b><i class="sprite grid-icon" aria-hidden="true"></i>Minecraft 26.3</b><span>支持的服务端版本</span></p>
+  <p><b><i class="sprite scroll-icon" aria-hidden="true"></i>Paper / Purpur / Spigot</b><span>不支持 Folia</span></p>
+  <p><b><i class="sprite bolt-icon" aria-hidden="true"></i>Java 25</b><span>运行环境</span></p>
+  <p><b><i class="sprite portal-icon" aria-hidden="true"></i>Standalone / Velocity</b><span>单服与跨服部署</span></p>
+ </div>
+</div>
+<section class="benefits" aria-labelledby="benefits-title">
+ <div class="wrap section">
+  <h2 id="benefits-title">为什么选择 UltimateDungeon？</h2>
+  <div class="benefit-grid">
+   <article><span class="sprite sword-icon" aria-hidden="true"></span><h3>0 依赖，轻松部署</h3><p>核心玩法无需 FAWE、PacketEvents 等前置插件，减少维护与升级成本。</p></article>
+   <article><span class="sprite chest-icon" aria-hidden="true"></span><h3>两套地牢开箱即玩</h3><p>自带苔井矿谷和灰垣旧城，装好就能开本。</p><p class="benefit-detail"><strong>两套只是起点。</strong> 通过内容包无限扩展，创建更多独立地牢，为每套地牢配置自己的地形、房间、怪物和撤离规则。</p></article>
+   <article><span class="sprite grid-icon" aria-hidden="true"></span><h3>分帧建图，平滑写入</h3><p>将方块分批写入，减轻一次性建图给服务器主线程带来的压力。</p></article>
+   <article><span class="sprite map-icon" aria-hidden="true"></span><h3>拒绝背板，局局新鲜</h3><p>布局、房间、怪物、战利品、词缀、事件和任务都支持随机组合。</p></article>
+  </div>
+ </div>
+</section>
+<section class="wrap section features" id="features" aria-labelledby="feature-title">
+ <h2 id="feature-title">从开图到撤离，服主能配置什么？</h2>
+ <nav class="feature-nav" aria-label="插件特点索引"><a href="#generation"><i class="sprite grid-icon" aria-hidden="true"></i>三维生成</a><a href="#extraction"><i class="sprite sword-icon" aria-hidden="true"></i>搜打撤</a><a href="#objectives"><i class="sprite dice-icon" aria-hidden="true"></i>目标与机关</a><a href="#hud"><i class="sprite map-icon" aria-hidden="true"></i>实时小地图</a></nav>
+ <div class="feature-stack">
+  <article class="feature-row" id="generation">
+   <div class="feature-copy">
+    <h3><i class="sprite grid-icon" aria-hidden="true"></i>全形态程序化三维生成</h3>
+    <p class="feature-intro">从单层迷宫、多层战塔到地表城镇加下水道。同一份配置和种子可复现布局，引擎用空间与连接约束避免布局碰撞。</p>
+    <ul class="feature-list">
+     <li><b>空间形态：</b>固定房间数，或按 <code>small / medium / large</code> 配置房间数、半径与时限。用 <code>shaft</code> 逐层深入、<code>hub</code> 连接多条竖井，或用 <code>sub-dungeon</code> 在城镇下生成水道。</li>
+     <li><b>外部结构与 Jigsaw：</b>导入原版结构 <code>.nbt</code>、Sponge <code>.schem</code> 和数据包的 Jigsaw 拼图池。可复用有许可的结构资产，绑定成房间，再接入主题、战利品和遭遇。</li>
+     <li><b>贴合背景地形：</b>支持虚空、原版、程序化和 Terra 等外部生成器。可配置多层噪声、地层材质、流体、岩顶和基岩底板；<code>bury</code> 挖空侵入岩体，<code>beard_thin</code> 补地基，<code>preserve-surface-margins</code> 保留室外边缘。</li>
+    </ul>
+   </div>
+   <figure class="evidence"><a href="media/architecture.webp" aria-label="查看完整的多层与嵌套布局渲染图"><img src="media/layers.webp" width="640" height="336" alt="以竖井连接的三层房间" loading="lazy"></a><figcaption>竖井连接不同楼层</figcaption></figure>
+  </article>
+  <article class="feature-row" id="extraction">
+   <div class="feature-copy">
+    <h3><i class="sprite sword-icon" aria-hidden="true"></i>搜、打、撤：每一步都是选择</h3>
+    <p class="feature-intro">带什么进本？值不值得再开一个箱？是现在撤离，还是赌下一间房？</p>
+    <ul class="feature-list">
+     <li><b>三种背包模式：</b><code>isolated</code> 隔离原背包、发放临时装备；<code>keep_gear</code> 自带装备；<code>limited_gear</code> 用选物菜单限额带入。背包事务快照和断线重连窗口保护原装备，并按规则处理失败和恢复。</li>
+     <li><b>搜刮与战利品：</b>宝箱支持分级预设、个人独立开箱、陷阱和钥匙解锁；也可布置资源矿脉，为掉落装备抽取品质和词条。</li>
+     <li><b>撤离与生存：</b>支持定点、任意安全位置及可限次的读条传送门撤离。叠加边界缩圈、虚空坠落救援和限时规则，调整每局的风险。</li>
+    </ul>
+   </div>
+   <figure class="evidence live-shot">
+    <a class="loadout-photo" href="media/loadout-game.webp" aria-label="查看灰垣旧城出发前的完整选物界面">
+     <img src="media/loadout-game.webp" width="1600" height="834" alt="游戏中的副本装备菜单，标题标明 greyward，下面是入场物品槽与玩家物品栏" loading="lazy">
+    </a>
+    <figcaption>灰垣旧城 · 出发前的限额带入菜单</figcaption>
+   </figure>
+  </article>
+  <article class="feature-row" id="objectives">
+   <div class="feature-copy">
+    <h3><i class="sprite dice-icon" aria-hidden="true"></i>10 种内置目标，用配置编排地牢剧本</h3>
+    <p class="feature-intro">用内容包配置目标、房间事件和机关，不用写 Java。</p>
+    <ul class="feature-list">
+     <li><b>10 种目标：</b>激活祭坛、找回遗物、分阶段修复、护送斥候、追猎守卫、宾果连线、精华收集、蛋糕寻踪、拾荒委托和事件驱动的自定义目标。目标可按权重、难度和规模筛选。</li>
+     <li><b>房间生态：</b>配置特殊房间、随机事件、锁房波次竞技场和战斗屏障。用 Power 的触发器、条件、修饰器和能力驱动机关与动态 BossBar，可显示波次或自定义进度。</li>
+     <li><b>自建地牢与内容包：</b>为每套新地牢建立独立档案，复用现有房间和主题，或配置自己的怪物、词缀、战利品和事件。内容包支持文件夹或 <code>.zip</code>、热重载与跨服复用；校验失败时保留上次成功版本。</li>
+    </ul>
+   </div>
+   <div class="feature-plate objective-plate" aria-label="宾果目标示意">
+    <p>宾果目标</p>
+    <div class="bingo" aria-hidden="true"><span>遗物</span><span class="hit">矿脉</span><span>守卫</span><span class="hit">祭坛</span><span class="hit">宝箱</span><span class="hit">斥候</span><span>机关</span><span class="hit">水道</span><span>密室</span></div>
+    <small>从配置题库抽题，完成指定连线</small>
+   </div>
+  </article>
+  <article class="feature-row" id="hud">
+   <div class="feature-copy">
+    <h3><i class="sprite map-icon" aria-hidden="true"></i>实时二维小地图，分层看清地牢</h3>
+    <p class="feature-intro">战争迷雾、多层地图和队友位置，让探索路线与退路都看得见。</p>
+    <ul class="feature-list">
+     <li><b>着色器高清小地图：</b>在 Paper 26.3 和匹配的 Minecraft 26.3 客户端上渲染到右上角，平滑滚动，不占 BossBar。</li>
+     <li><b>BossBar 资源包模式：</b>嵌入二维位图字体小地图，支持游戏内调节屏幕偏移。</li>
+     <li><b>Unicode 模式：</b>无需资源包，兼容侧边栏显示；Spigot 可用。</li>
+     <li><b>战术信息：</b>按楼层显示，标记已清空房间、首领、未开宝箱、未完成事件、矿脉、队友和撤离信标；具体呈现随模式与配置而异。</li>
+    </ul>
+   </div>
+   <figure class="evidence live-shot">
+    <a class="hud-photo" href="media/mossdeep-hud.webp" aria-label="查看苔井矿谷的完整实机小地图截图">
+     <img src="media/mossdeep-hud.webp" width="1600" height="834" alt="苔井矿谷中，玩家手持剑和盾，顶部显示委托进度，右上角显示房间、通道和玩家方向" loading="lazy">
+     <span class="hud-detail" aria-hidden="true"><img src="media/mossdeep-hud.webp" width="1600" height="834" alt="" loading="lazy"></span>
+    </a>
+    <figcaption>苔井矿谷 · 右上角小地图局部放大</figcaption>
+   </figure>
+  </article>
+ </div>
+</section>
+<section class="advanced" aria-labelledby="advanced-title">
+ <div class="wrap section">
+  <h2 id="advanced-title">更多进阶特性与生态联动</h2>
+  <div class="benefit-grid advanced-grid">
+   <article><span class="sprite crystal-icon" aria-hidden="true"></span><h3>自定义 3D 模型与动画</h3><p>Paper 上可选接入 DisplayMotion 与 PacketEvents，在房间插槽加载 <code>.yml / .bbmodel / .bdengine</code> 模型。仅发包渲染，无物理碰撞，用部件预算控制模型规模。</p></article>
+   <article><span class="sprite map-icon" aria-hidden="true"></span><h3>自由挖掘与离散洞穴</h3><p>用 <code>scattered_cave</code> 在岩层中散布房间，用 <code>block-interaction</code> 管理破坏和放置，再配合声呐和高度差导航探索。</p><details class="example-detail"><summary>深岩远征配置示例</summary><p>保留灰垣旧城包，将 <a href="media/deep_rock_expedition.yml" download>示例 YAML</a> 放入 <code>plugins/UltimateDungeon/general_configs/profiles/</code>，重载后运行 <code>/dungeon start deep_rock_expedition</code>。</p><a href="media/deep-rock-live.webp">查看目标高度差实拍</a></details></article>
+   <article><span class="sprite sword-icon" aria-hidden="true"></span><h3>深度生态挂钩</h3><p>用 EnchantedMobs 驱动不同等级的精英怪，以 EnchantmentReform 生成附魔与附魔书。兼容 MythicMobs、MythicRewards、ItemsAdder、CraftEngine、MMOItems、Vault、PlaceholderAPI 等。</p></article>
+   <article><span class="sprite portal-icon" aria-hidden="true"></span><h3>跨服集群扩容</h3><p>通过 Velocity 将队伍路由到有容量的副本节点，配合 HuskSync 同步背包和处理返回。可按实际并发增加节点容量。</p></article>
+  </div>
+ </div>
+</section>
+<section class="atlas" id="expeditions" aria-labelledby="atlas-title">
+ <div class="wrap section">
+ <div class="section-head"><h2 id="atlas-title">内置两套完整大型地牢</h2><p>安装即可开本。用这两套内容包当范本，也可以从零制作第三套地牢：新的地图主题、房间、任务和玩法规则，都能独立配置。</p></div>
+ <div class="pack-grid">
+  <article class="pack-card">
+   <figure class="pack-media"><a href="media/gallery/mossdeep-cavern-overhead.webp" aria-label="放大苔井矿谷下层的 3D 俯视图"><img src="media/gallery/mossdeep-cavern-overhead.webp" width="1600" height="940" alt="苔井矿谷种子 2308 的下层 3D 俯视图，展示房间和相连的矿道" loading="lazy"></a></figure>
+   <div class="pack-card-copy"><p class="pack-kind">MOSSDEEP</p><h3>苔井矿谷</h3><p>从实心岩层中雕刻出的多层矿渊迷宫。往下经过紫晶大厅、黑石熔炉、冻湖和藤根洞窟，每次开本都能换一条探索路线。</p><div class="pack-actions"><a class="pack-gallery-link" href="#mossdeep-gallery">看矿谷图集</a></div><div class="command"><code>/dungeon start</code><button type="button" data-copy>复制</button><span class="sr" role="status"></span></div></div>
+  </article>
+  <article class="pack-card">
+   <figure class="pack-media"><a href="media/gallery/greyward-overhead.webp" aria-label="查看由旧城种子 2308 渲染的完整地表俯视"><img src="media/gallery/greyward-overhead.webp" width="1600" height="940" alt="俯视灰垣旧城的地表布局，中央高耸的灰冠城堡和周围的街区、屋顶与广场清晰可见" loading="lazy"></a></figure>
+   <div class="pack-card-copy"><p class="pack-kind">GREYWARD</p><h3>灰垣旧城</h3><p>城堡、战塔与广场组成地表城镇；城门之下，吊灯照亮的水渠接通地下子地牢。</p><div class="pack-actions"><a class="pack-gallery-link" href="#greyward-gallery">看旧城图集</a></div><div class="command"><code>/dungeon start greyward</code><button type="button" data-copy>复制</button><span class="sr" role="status"></span></div></div>
+  </article>
+ </div>
+ <section class="dungeon-gallery" id="mossdeep-gallery" aria-labelledby="mossdeep-gallery-title">
+  <div class="section-head">
+   <h3 id="mossdeep-gallery-title"><i class="sprite crystal-icon" aria-hidden="true"></i>苔井矿谷：同一副本，两条矿路</h3>
+   <p>在测试服用同一档案、同一主题与中型规模生成两次，仅更换种子。下方的分层地图对比了两局的房间与支路。</p>
+  </div>
+  <figure class="dungeon-overview"><a href="media/gallery/mossdeep-overhead.webp" aria-label="放大苔井矿谷五层 3D 剖面图"><img src="media/gallery/mossdeep-overhead.webp" width="1600" height="940" alt="放大苔井矿谷五层 3D 剖面图" loading="lazy"></a><figcaption>种子 2308 · 五层共 80 间房。按实际房间方块渲染，剖开岩层和屋顶以展示内部布局。</figcaption></figure>
+  <ul class="floor-key" aria-label="布局图图例"><li style="--floor:#8cc598">上层</li><li style="--floor:#c9a3fb">下层</li><li style="--floor:#efab77">黑石熔炉</li><li style="--floor:#85cbdc">冻湖矿窟</li><li style="--floor:#a8bb81">藤根神庙</li></ul>
+  <div class="seed-grid">
+   <figure><a href="media/gallery/mossdeep-2308.svg" aria-label="放大种子 2308 的分层地图"><img src="media/gallery/mossdeep-2308.svg" width="560" height="455" alt="种子 2308 的五层平面图：上层房间分支延伸，下层房间和其他主题楼层分别用不同颜色表示" loading="lazy"></a><figcaption><b>种子 2308</b><span>80 间房 · 精华收集</span></figcaption></figure>
+   <figure><a href="media/gallery/mossdeep-5921.svg" aria-label="放大种子 5921 的分层地图"><img src="media/gallery/mossdeep-5921.svg" width="560" height="455" alt="种子 5921 的五层平面图，房间与支路分布与种子 2308 不同" loading="lazy"></a><figcaption><b>种子 5921</b><span>78 间房 · 分区寻物委托</span></figcaption></figure>
+  </div>
+  <div class="gallery-lead"><h4>从花庭一路下到藤根神庙</h4><p>以下场景由内容包的实际房间方块渲染，展示不同楼层的主题。</p></div>
+  <div class="scene-grid">
+   <figure><a href="media/gallery/cherry_court.webp"><img src="media/gallery/cherry_court.webp" width="780" height="480" alt="绿铜窗与樱花树围绕灰砖花庭" loading="lazy"></a><figcaption>垂樱花庭</figcaption></figure>
+   <figure><a href="media/gallery/crystal_gallery.webp"><img src="media/gallery/crystal_gallery.webp" width="780" height="480" alt="紫水晶柱照亮矿谷下层的陈列厅" loading="lazy"></a><figcaption>紫晶陈列厅</figcaption></figure>
+   <figure><a href="media/gallery/crucible_chute.webp"><img src="media/gallery/crucible_chute.webp" width="780" height="480" alt="黑石厂房内的高架铜制通道和坩埚槽" loading="lazy"></a><figcaption>黑石熔炉 · 坩埚落槽</figcaption></figure>
+   <figure><a href="media/gallery/glacier_entry.webp"><img src="media/gallery/glacier_entry.webp" width="780" height="480" alt="冻结的瀑布与矿窟换轨层" loading="lazy"></a><figcaption>冻湖矿窟 · 冻瀑换轨站</figcaption></figure>
+   <figure><a href="media/gallery/hanging_roots.webp"><img src="media/gallery/hanging_roots.webp" width="780" height="480" alt="巨大的树柱和悬垂植被构成地下藤根洞窟" loading="lazy"></a><figcaption>藤根神庙 · 悬根洞窟</figcaption></figure>
+   <figure><a href="media/mossdeep-hud.webp"><img src="media/mossdeep-hud.webp" width="1600" height="834" alt="玩家手持盾牌和剑站在矿谷走廊前，右上角显示小地图" loading="lazy"></a><figcaption>游戏内实拍 · 初入矿谷</figcaption></figure>
+  </div>
+ </section>
+ <section class="dungeon-gallery" id="greyward-gallery" aria-labelledby="greyward-gallery-title">
+  <div class="section-head">
+   <h3 id="greyward-gallery-title"><i class="sprite portal-icon" aria-hidden="true"></i>灰垣旧城：从天际线到地下水渠</h3>
+   <p>大型档案种子 2308 共生成 86 间房。俯视图按插件导出的坐标放置建筑方块，省略地形与走廊，保留街区、城堡、塔楼和广场的相对位置。</p>
+  </div>
+  <div class="scene-grid">
+   <figure><a href="media/gallery/castle.webp"><img src="media/gallery/castle.webp" width="1100" height="720" alt="灰冠城堡的内城主楼、围墙和四角塔楼" loading="lazy"></a><figcaption>灰冠城堡</figcaption></figure>
+   <figure><a href="media/gallery/bell_tower.webp"><img src="media/gallery/bell_tower.webp" width="840" height="550" alt="逐层收窄、顶部带铜绿色屋顶的战塔" loading="lazy"></a><figcaption>铸钟战塔</figcaption></figure>
+   <figure><a href="media/gallery/commons.webp"><img src="media/gallery/commons.webp" width="840" height="550" alt="石砌街巷环绕四堡广场和中央空地" loading="lazy"></a><figcaption>四堡广场</figcaption></figure>
+   <figure><a href="media/gallery/sewer_walkway.webp"><img src="media/gallery/sewer_walkway.webp" width="920" height="560" alt="下水道内的石拱、流水和青色灵魂灯" loading="lazy"></a><figcaption>地下检修渠 · 水道与灯火</figcaption></figure>
+   <figure><a href="media/greyward-game.webp"><img src="media/greyward-game.webp" width="1600" height="834" alt="玩家在灰垣旧城的街区撤离传送门旁" loading="lazy"></a><figcaption>游戏内实拍 · 石门与撤离传送门</figcaption></figure>
+  </div>
+ </section>
+ </div>
+</section>
+<section class="wrap section setup" id="start" aria-labelledby="start-title">
+ <div id="get">
+  <h2 id="start-title">获取插件与安装指南</h2>
+  <p class="qq">QQ 交流群 <b>1137231902</b>，可咨询插件获取方式。</p>
+  <p class="setup-intro">中文文档 提供安装、命令与地牢配置说明。初次使用可以先跑一局内置地牢，再用内容包制作自己的地牢。</p>
+  <a class="button secondary" href="cn_docs/index.html">阅读中文文档</a>
+ </div>
+ <ol class="steps">
+  <li><div><h3>安装服务端插件</h3><p>使用 Minecraft 26.3 的 Paper、Purpur 或 Spigot 服务端和 Java 25。将 <code>UltimateDungeon-*.jar</code> 放入 <code>plugins/</code> 后重启。Folia 不受支持。</p></div></li>
+  <li><div><h3>进入内置地牢</h3><p>运行 <code>/dungeon start</code> 进入苔井矿谷，或运行 <code>/dungeon start greyward</code> 进入灰垣旧城。</p></div></li>
+  <li><div><h3>创建自己的地牢</h3><p>在内容包的 <code>profiles/</code> 中添加带有唯一 ID 的地牢档案。把内容包放进 <code>plugins/UltimateDungeon/pack/</code>，运行 <code>/dungeon reload</code>，再用 <code>/dungeon start &lt;地牢ID&gt;</code> 开本。以后扩充新地牢，重复这一步即可。</p></div></li>
+ </ol>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><img src="icon.png" width="32" height="32" alt="">UltimateDungeon</a><span>Manyou 系列插件</span><a href="#top">回到顶部</a></div></footer>
+</body>
+</html>

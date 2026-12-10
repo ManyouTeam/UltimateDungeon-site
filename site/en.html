@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Build procedural extraction roguelike dungeons for Minecraft. Explore new layouts, complete objectives and extract with your loot." name="description"/>
+<meta content="#14101e" name="theme-color"/>
+<title>UltimateDungeon — Procedural Minecraft Dungeons</title>
+<link href="icon.png" rel="icon"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="index.html?lang=zh" hreflang="zh-CN" rel="alternate"/>
+<script src="language.js"></script>
+<script defer="" src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<div class="wrap bar">
+<a class="brand" href="#top"><img alt="" height="40" src="icon.png" width="40"/><span>UltimateDungeon</span></a>
+<nav aria-label="Site navigation"><a href="#features">Features</a><a href="#expeditions">Built-in Dungeons</a><a href="docs/index.html">Documentation</a><span class="nav-start" aria-disabled="true">Download</span><a class="language-switch" data-language-switch="" href="index.html?lang=zh" hreflang="zh-CN" lang="zh-CN">简体中文</a></nav>
+</div>
+</header>
+<main id="main">
+<section aria-labelledby="title" class="hero">
+<div aria-hidden="true" class="hero-art"><div class="hero-icon"><img alt="" height="64" src="icon.png" width="64"/></div></div>
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="tag"><span aria-hidden="true" class="rune"></span>ULTIMATEDUNGEON</p>
+<h1 id="title">Procedural extraction dungeons.<span>Make them your server’s <wbr/><span class="title-phrase">main game.</span></span></h1>
+<p class="hero-desc"><strong>UltimateDungeon</strong> is an extraction roguelike plugin for Paper and Spigot. Pair it with your own progression outside the dungeon to give players a reason to keep returning. The core gameplay has <strong>zero required plugin dependencies</strong> and runs without FAWE or PacketEvents. Play <strong>Mossdeep</strong> and <strong>Greyward</strong> right away, then use content packs to build as many new dungeons as you like.</p>
+<ul aria-label="Core features" class="hero-badges">
+<li><i aria-hidden="true" class="sprite bolt-icon"></i>No plugin dependencies</li><li><i aria-hidden="true" class="sprite dice-icon"></i>Randomized runs</li><li><i aria-hidden="true" class="sprite chest-icon"></i>Loadouts and extraction</li><li><i aria-hidden="true" class="sprite grid-icon"></i>Tick-budgeted block placement</li><li><i aria-hidden="true" class="sprite scroll-icon"></i>Data-driven content packs</li>
+</ul>
+<div class="actions"><a class="button primary" href="#get"><i aria-hidden="true" class="sprite key-icon"></i>Get the plugin</a><a class="button secondary" href="#expeditions"><i aria-hidden="true" class="sprite map-icon"></i>Explore built-in dungeons</a></div>
+</div>
+</div>
+</section>
+<div class="platform">
+<div class="wrap platform-inner">
+<p><b><i aria-hidden="true" class="sprite grid-icon"></i>Minecraft 26.3</b><span>Supported server version</span></p>
+<p><b><i aria-hidden="true" class="sprite scroll-icon"></i>Paper / Purpur / Spigot</b><span>Folia is not supported</span></p>
+<p><b><i aria-hidden="true" class="sprite bolt-icon"></i>Java 25</b><span>Runtime</span></p>
+<p><b><i aria-hidden="true" class="sprite portal-icon"></i>Standalone / Velocity</b><span>Standalone and proxy deployment</span></p>
+</div>
+</div>
+<section aria-labelledby="benefits-title" class="benefits">
+<div class="wrap section">
+<h2 id="benefits-title">Why use UltimateDungeon?</h2>
+<div class="benefit-grid">
+<article><span aria-hidden="true" class="sprite sword-icon"></span><h3>Zero plugin dependencies</h3><p>The core gameplay runs without FAWE, PacketEvents or other prerequisite plugins, reducing maintenance and upgrade work.</p></article>
+<article><span aria-hidden="true" class="sprite chest-icon"></span><h3>Two dungeons ready to play</h3><p>Install and start a run in Mossdeep or Greyward.</p><p class="benefit-detail"><strong>Two is just the start.</strong> Use content packs to add new dungeons with their own terrain, rooms, mobs and extraction rules.</p></article>
+<article><span aria-hidden="true" class="sprite grid-icon"></span><h3>Smooth map generation</h3><p>Blocks are placed in batches to reduce the load on the server’s main thread when a map is built.</p></article>
+<article><span aria-hidden="true" class="sprite map-icon"></span><h3>A different run every time</h3><p>Layouts, rooms, mobs, loot, affixes, events and objectives can all change from run to run.</p></article>
+</div>
+</div>
+</section>
+<section aria-labelledby="feature-title" class="wrap section features" id="features">
+<h2 id="feature-title">Configure every step, from generation to extraction</h2>
+<nav aria-label="Feature index" class="feature-nav"><a href="#generation"><i aria-hidden="true" class="sprite grid-icon"></i>3D generation</a><a href="#extraction"><i aria-hidden="true" class="sprite sword-icon"></i>Extraction gameplay</a><a href="#objectives"><i aria-hidden="true" class="sprite dice-icon"></i>Objectives and mechanics</a><a href="#hud"><i aria-hidden="true" class="sprite map-icon"></i>Live minimap</a></nav>
+<div class="feature-stack">
+<article class="feature-row" id="generation">
+<div class="feature-copy">
+<h3><i aria-hidden="true" class="sprite grid-icon"></i>Procedural 3D dungeon generation</h3>
+<p class="feature-intro">Build anything from a single-floor maze or a multistory tower to a town with sewers underneath. The same settings and seed reproduce a layout; space and connection rules keep rooms from overlapping.</p>
+<ul class="feature-list">
+<li><b>Layout options:</b> Fix the room count or set room counts, radius and time limits for <code>small / medium / large</code> runs. Use <code>shaft</code> for a vertical route, <code>hub</code> for linked shafts, or <code>sub-dungeon</code> to generate sewers below a town.</li>
+<li><b>External structures and Jigsaw:</b> Import vanilla <code>.nbt</code>, Sponge <code>.schem</code>, or Jigsaw pools from data packs. Turn structures you have permission to use into rooms, then add themes, loot and encounters.</li>
+<li><b>Terrain integration:</b> Use void, vanilla, procedural or external generators such as Terra. Configure layered noise, strata, fluids, ceilings and bedrock. Use <code>bury</code> to carve rooms out of rock, <code>beard_thin</code> to fill gaps beneath them, or <code>preserve-surface-margins</code> to blend outdoor edges.</li>
+</ul>
+</div>
+<figure class="evidence"><a aria-label="Open the full rendering of layered and nested dungeons" href="media/architecture.webp"><img alt="Three floors of rooms connected by a shaft" height="336" loading="lazy" src="media/layers.webp" width="640"/></a><figcaption>A shaft connects rooms on different floors</figcaption></figure>
+</article>
+<article class="feature-row" id="extraction">
+<div class="feature-copy">
+<h3><i aria-hidden="true" class="sprite sword-icon"></i>Loot, fight, extract: every choice counts</h3>
+<p class="feature-intro">What should you bring? Is another chest worth the risk? Do you extract now or push into the next room?</p>
+<ul class="feature-list">
+<li><b>Three inventory modes:</b> <code>isolated</code> stores the original inventory and supplies temporary gear; <code>keep_gear</code> lets players bring their own; <code>limited_gear</code> caps what they can select in a loadout menu. Transactional snapshots and a reconnect window protect existing gear and handle recovery under the instance rules.</li>
+<li><b>Loot and rewards:</b> Configure chest tiers, personal loot, traps and key locks. Place resource veins and roll quality tiers and modifiers for dropped gear.</li>
+<li><b>Extraction and survival:</b> Extract at a fixed point, from any safe spot, or through a channelled portal with configurable charges. Add a shrinking border, void-fall rescue or a time limit to shape the risk of each run.</li>
+</ul>
+</div>
+<figure class="evidence live-shot">
+<a aria-label="Open the full Greyward loadout screenshot" class="loadout-photo" href="media/loadout-game.webp">
+<img alt="Greyward’s in-game loadout menu, with loadout slots above the player inventory" height="834" loading="lazy" src="media/loadout-game.webp" width="1600"/>
+</a>
+<figcaption>Greyward · Limited loadout selection before entry</figcaption>
+</figure>
+</article>
+<article class="feature-row" id="objectives">
+<div class="feature-copy">
+<h3><i aria-hidden="true" class="sprite dice-icon"></i>10 built-in objectives, with rules you can configure</h3>
+<p class="feature-intro">Configure objectives, room events and mechanics in content packs without writing Java.</p>
+<ul class="feature-list">
+<li><b>10 objective types:</b> Altar activation, relic recovery, staged repairs, scout escort, guard hunts, bingo, essence collection, cake hunts, scavenger commissions and event-driven custom objectives. Filter by weight, difficulty and run size.</li>
+<li><b>Room events and mechanics:</b> Set up special rooms, random events, locked wave arenas and combat barriers. Use Power triggers, conditions, modifiers and abilities to drive mechanics and BossBars with wave or custom progress.</li>
+<li><b>Custom dungeons and content packs:</b> Give each dungeon its own profile. Reuse rooms and themes or define your own mobs, affixes, loot and events. Packs work as folders or <code>.zip</code> files, support hot reload and can be reused across servers. Failed validation keeps the last valid version.</li>
+</ul>
+</div>
+<div aria-label="Example of a bingo objective" class="feature-plate objective-plate">
+<p>Bingo objective</p>
+<div aria-hidden="true" class="bingo"><span>Relic</span><span class="hit">Ore</span><span>Guard</span><span class="hit">Altar</span><span class="hit">Chest</span><span class="hit">Scout</span><span>Trap</span><span class="hit">Sewer</span><span>Vault</span></div>
+<small>Draw tasks from a configurable pool and complete a line.</small>
+</div>
+</article>
+<article class="feature-row" id="hud">
+<div class="feature-copy">
+<h3><i aria-hidden="true" class="sprite map-icon"></i>A live 2D minimap that follows your floor</h3>
+<p class="feature-intro">Fog of war, separate floor maps and teammate positions help you plan both the way in and the way out.</p>
+<ul class="feature-list">
+<li><b>High-definition shader minimap:</b> Smooth scrolling in the upper-right corner without using the BossBar, on Paper 26.3 and the matching Minecraft 26.3 client.</li>
+<li><b>BossBar resource pack mode:</b> A 2D bitmap minimap with in-game controls for adjusting its screen position.</li>
+<li><b>Unicode mode:</b> No resource pack needed. Compatible with the sidebar scoreboard and usable on Spigot.</li>
+<li><b>Tactical markers:</b> See cleared rooms, bosses, unopened chests, pending events, ore veins, teammates and extraction beacons by floor. Availability depends on the mode and configuration.</li>
+</ul>
+</div>
+<figure class="evidence live-shot">
+<a aria-label="Open the full Mossdeep minimap screenshot" class="hud-photo" href="media/mossdeep-hud.webp">
+<img alt="The player carries a sword and shield in Mossdeep, with objective progress above and the minimap in the top right" height="834" loading="lazy" src="media/mossdeep-hud.webp" width="1600"/>
+<span aria-hidden="true" class="hud-detail"><img alt="" height="834" loading="lazy" src="media/mossdeep-hud.webp" width="1600"/></span>
+</a>
+<figcaption>Mossdeep · Close-up of the in-game minimap</figcaption>
+</figure>
+</article>
+</div>
+</section>
+<section aria-labelledby="advanced-title" class="advanced">
+<div class="wrap section">
+<h2 id="advanced-title">Advanced features and integrations</h2>
+<div class="benefit-grid advanced-grid">
+<article><span aria-hidden="true" class="sprite crystal-icon"></span><h3>Custom 3D models and animation</h3><p>On Paper, optionally pair DisplayMotion with PacketEvents to load <code>.yml / .bbmodel / .bdengine</code> models in room slots. Models are rendered via packets, have no physical collision, and use a configurable part budget.</p></article>
+<article><span aria-hidden="true" class="sprite map-icon"></span><h3>Diggable, scattered caves</h3><p>Use <code>scattered_cave</code> to spread rooms through solid rock and <code>block-interaction</code> to control breaking and placing blocks. Navigate with sonar and elevation cues.</p><details class="example-detail"><summary>Deep Rock Expedition configuration example</summary><p>Keep the Greyward pack installed, put the <a download="" href="media/deep_rock_expedition.yml">example YAML</a> in <code>plugins/UltimateDungeon/general_configs/profiles/</code>, reload, then run <code>/dungeon start deep_rock_expedition</code>.</p><a href="media/deep-rock-live.webp">See the in-game elevation indicators</a></details></article>
+<article><span aria-hidden="true" class="sprite sword-icon"></span><h3>Plugin integrations</h3><p>Use EnchantedMobs for level-scaled elites and EnchantmentReform to generate enchantments and books. Also integrates with MythicMobs, MythicRewards, ItemsAdder, CraftEngine, MMOItems, Vault and PlaceholderAPI.</p></article>
+<article><span aria-hidden="true" class="sprite portal-icon"></span><h3>Scale across servers</h3><p>Velocity routes parties to dungeon servers with capacity. HuskSync synchronizes inventories and supports the return trip. Add nodes as concurrent demand grows.</p></article>
+</div>
+</div>
+</section>
+<section aria-labelledby="atlas-title" class="atlas" id="expeditions">
+<div class="wrap section">
+<div class="section-head"><h2 id="atlas-title">Two complete dungeons, ready to play</h2><p>Start a run as soon as the plugin is installed. Use either content pack as a template or build a dungeon from scratch with its own map theme, rooms, objectives and rules.</p></div>
+<div class="pack-grid">
+<article class="pack-card">
+<figure class="pack-media"><a aria-label="Enlarge the overhead view of Mossdeep’s lower galleries" href="media/gallery/mossdeep-cavern-overhead.webp"><img alt="Angled overhead view of Mossdeep’s lower galleries in seed 2308, showing rooms and passageways" height="940" loading="lazy" src="media/gallery/mossdeep-cavern-overhead.webp" width="1600"/></a></figure>
+<div class="pack-card-copy"><h3>Mossdeep</h3><p>A maze carved through layers of solid rock. Explore amethyst halls, blackstone forges, frozen lakes and tangled root caverns, with a different route each run.</p><div class="pack-actions"><a class="pack-gallery-link" href="#mossdeep-gallery">Explore the mine gallery</a></div><div class="command"><code>/dungeon start</code><button data-copy="" type="button">Copy</button><span class="sr" role="status"></span></div></div>
+</article>
+<article class="pack-card">
+<figure class="pack-media"><a aria-label="Enlarge the Greyward overhead view" href="media/gallery/greyward-overhead.webp"><img alt="An overhead view of Greyward, with the main castle surrounded by rooftops, streets, towers and plazas" height="940" loading="lazy" src="media/gallery/greyward-overhead.webp" width="1600"/></a></figure>
+<div class="pack-card-copy"><h3>Greyward</h3><p>Castles, towers and plazas make up the town above ground. Below its gate, lantern-lit waterways lead into a nested sewer dungeon.</p><div class="pack-actions"><a class="pack-gallery-link" href="#greyward-gallery">Explore the town gallery</a></div><div class="command"><code>/dungeon start greyward</code><button data-copy="" type="button">Copy</button><span class="sr" role="status"></span></div></div>
+</article>
+</div>
+<section aria-labelledby="mossdeep-gallery-title" class="dungeon-gallery" id="mossdeep-gallery">
+<div class="section-head">
+<h3 id="mossdeep-gallery-title"><i aria-hidden="true" class="sprite crystal-icon"></i>Mossdeep: one dungeon, two different runs</h3>
+<p>The same profile, theme and medium size were tested on a server with two seeds. The floor maps below compare room and branch placement in the two runs.</p>
+</div>
+<figure class="dungeon-overview"><a href="media/gallery/mossdeep-overhead.webp" aria-label="Enlarge the Mossdeep five-floor cutaway"><img src="media/gallery/mossdeep-overhead.webp" width="1600" height="940" alt="Enlarge the Mossdeep five-floor cutaway" loading="lazy"></a><figcaption>Seed 2308 · 80 rooms across five floors. The cutaway shows actual room blocks with rock and roofs removed.</figcaption></figure>
+  <ul aria-label="Floor map legend" class="floor-key"><li style="--floor:#8cc598">Upper galleries</li><li style="--floor:#c9a3fb">Lower galleries</li><li style="--floor:#efab77">Blackstone Forge</li><li style="--floor:#85cbdc">Glacier Mines</li><li style="--floor:#a8bb81">Root Temple</li></ul>
+<div class="seed-grid">
+<figure><a aria-label="Enlarge seed 2308 floor plans" href="media/gallery/mossdeep-2308.svg"><img alt="Seed 2308 floor plans, with room branches and theme floors in different colors" height="455" loading="lazy" src="media/gallery/mossdeep-2308.svg" width="560"/></a><figcaption><b>Seed 2308</b><span>80 rooms · Essence collection</span></figcaption></figure>
+<figure><a aria-label="Enlarge seed 5921 floor plans" href="media/gallery/mossdeep-5921.svg"><img alt="Seed 5921 floor plans, with a different arrangement of rooms and branches" height="455" loading="lazy" src="media/gallery/mossdeep-5921.svg" width="560"/></a><figcaption><b>Seed 5921</b><span>78 rooms · Regional scavenger commission</span></figcaption></figure>
+</div>
+<div class="gallery-lead"><h4>From the blossom court to the Root Temple</h4><p>Rendered from actual content-pack room blocks to show the theme of each floor.</p></div>
+<div class="scene-grid">
+<figure><a href="media/gallery/cherry_court.webp"><img alt="A stone court lined with copper-green windows and cherry trees" height="480" loading="lazy" src="media/gallery/cherry_court.webp" width="780"/></a><figcaption>Blossom Court</figcaption></figure>
+<figure><a href="media/gallery/crystal_gallery.webp"><img alt="Amethyst pillars light the lower gallery" height="480" loading="lazy" src="media/gallery/crystal_gallery.webp" width="780"/></a><figcaption>Amethyst Gallery</figcaption></figure>
+<figure><a href="media/gallery/crucible_chute.webp"><img alt="Raised copper walkways and crucibles inside a blackstone forge" height="480" loading="lazy" src="media/gallery/crucible_chute.webp" width="780"/></a><figcaption>Blackstone Forge · Crucible Chute</figcaption></figure>
+<figure><a href="media/gallery/glacier_entry.webp"><img alt="A frozen waterfall next to the mine’s rail junction" height="480" loading="lazy" src="media/gallery/glacier_entry.webp" width="780"/></a><figcaption>Glacier Mines · Frozen Falls Junction</figcaption></figure>
+<figure><a href="media/gallery/hanging_roots.webp"><img alt="Towering roots and hanging greenery inside the underground temple" height="480" loading="lazy" src="media/gallery/hanging_roots.webp" width="780"/></a><figcaption>Root Temple · Hanging Roots</figcaption></figure>
+<figure><a href="media/mossdeep-hud.webp"><img alt="A player with a sword and shield in a mine corridor, with the minimap in the top right" height="834" loading="lazy" src="media/mossdeep-hud.webp" width="1600"/></a><figcaption>In-game capture · Entering Mossdeep</figcaption></figure>
+</div>
+</section>
+<section aria-labelledby="greyward-gallery-title" class="dungeon-gallery" id="greyward-gallery">
+<div class="section-head">
+<h3 id="greyward-gallery-title"><i aria-hidden="true" class="sprite portal-icon"></i>Greyward: from the skyline to the sewers</h3>
+<p>Seed 2308 generated 86 rooms at large size. The overhead view above uses coordinates exported by the plugin. Terrain and corridors are omitted to show where the castle, towers, streets and plazas sit.</p>
+</div>
+<div class="scene-grid">
+<figure><a href="media/gallery/castle.webp"><img alt="Castle keep, curtain walls and four corner towers" height="720" loading="lazy" src="media/gallery/castle.webp" width="1100"/></a><figcaption>Greycrown Castle</figcaption></figure>
+<figure><a href="media/gallery/bell_tower.webp"><img alt="A narrowing bell tower under a copper-green roof" height="550" loading="lazy" src="media/gallery/bell_tower.webp" width="840"/></a><figcaption>Bell Tower</figcaption></figure>
+<figure><a href="media/gallery/commons.webp"><img alt="Stone lanes surround Four Keeps Plaza" height="550" loading="lazy" src="media/gallery/commons.webp" width="840"/></a><figcaption>Four Keeps Plaza</figcaption></figure>
+<figure><a href="media/gallery/sewer_walkway.webp"><img alt="Stone arches, running water and blue soul lanterns in the sewers" height="560" loading="lazy" src="media/gallery/sewer_walkway.webp" width="920"/></a><figcaption>Sewer Walkway · Canals and Lanterns</figcaption></figure>
+<figure><a href="media/greyward-game.webp"><img alt="The player near a Greyward extraction portal" height="834" loading="lazy" src="media/greyward-game.webp" width="1600"/></a><figcaption>In-game capture · Stone Gate and extraction portal</figcaption></figure>
+</div>
+</section>
+</div>
+</section>
+<section aria-labelledby="start-title" class="wrap section setup" id="start">
+<div id="get">
+<h2 id="start-title">Get the plugin and start playing</h2>
+<p class="qq"><a href="https://discord.gg/rzajeybhbw">Join Discord</a> to ask how to get the plugin or get help.</p>
+<p class="setup-intro">The docs cover installation, commands and configuration. Try a built-in run first, then build your own dungeon with a content pack.</p>
+<a class="button secondary" href="docs/index.html">Read the docs</a>
+</div>
+<ol class="steps">
+<li><div><h3>Install the server plugin</h3><p>Use Paper, Purpur or Spigot for Minecraft 26.3 and Java 25. Put <code>UltimateDungeon-*.jar</code> in <code>plugins/</code> and restart. Folia is not supported.</p></div></li>
+<li><div><h3>Start a built-in dungeon</h3><p>Run <code>/dungeon start</code> for Mossdeep or <code>/dungeon start greyward</code> for Greyward.</p></div></li>
+<li><div><h3>Build your own dungeon</h3><p>Add a profile with a unique ID to the content pack’s <code>profiles/</code> directory. Put the pack in <code>plugins/UltimateDungeon/pack/</code>, run <code>/dungeon reload</code>, then use <code>/dungeon start &lt;dungeon-id&gt;</code>. Repeat for each new dungeon.</p></div></li>
+</ol>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#top"><img alt="" height="32" src="icon.png" width="32"/>UltimateDungeon</a><span>Manyou plugin series</span><a href="#top">Back to top</a></div></footer>
+</body>
+</html>

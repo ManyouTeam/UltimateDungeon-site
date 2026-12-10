@@ -1,0 +1,79 @@
+id: deep_rock_expedition
+schema: 1
+time-limit-seconds: 1800
+entry:
+  inventory-mode: isolated
+  party:
+    min: 1
+    max: 4
+starter-kit:
+  main-hand: {material: IRON_PICKAXE}
+  slot_1: {material: IRON_SWORD}
+  slot_2: {material: TORCH, amount: 32}
+  slot_3: {material: BREAD, amount: 12}
+
+layout:
+  topology: scattered_cave
+  start-template: greyward_gate
+  start-y: 64
+  rooms:
+    - greyward_barricade
+    - greyward_chapel
+    - greyward_cistern
+    - greyward_court
+    - greyward_yard
+  room-count: 10
+  maximum-tags:
+    objective: 3
+  scattered:
+    bounds: {radius: 80, min-y: 12, max-y: 84}
+    spacing: {min-wall-thickness: 8, max-neighbor-distance: 32}
+    max-attempts: 256
+    connection: {chance: 0.30, max-corridor-length: 18}
+    depth-gradient: {enabled: true}
+    cave-shell-hint: true
+  build-strategy:
+    mode: PROXIMITY_ON_DEMAND
+    trigger-radius: 36
+
+terrain: subterranean_deepslate
+block-interaction:
+  mode: SANDBOX
+  drop-policy: TEMP_ONLY
+  y-bounds: {min: 4, max: 112}
+  allow-tile-entity-place: false
+  allow-water-bucket: true
+  allow-lava-bucket: false
+  allow-explosions: true
+  allow-gravity-blocks: true
+  break-blacklist: [OBSIDIAN, REINFORCED_DEEPSLATE]
+  place-blacklist: [TNT, RESPAWN_ANCHOR, END_CRYSTAL]
+combat:
+  lock-mode: OPEN_SWARM
+navigation:
+  minimap-undiscovered: SIGNAL
+  show-height-indicator: true
+  compass-hud: true
+  sonar: {trigger: SNEAK_SWAP, cooldown-seconds: 10}
+
+theme-pool:
+  greyward: 1
+objective: greyward_seals
+encounter: greyward_patrol
+loot:
+  chest: greyward_satchel
+  completion: greyward_cache
+extraction:
+  method: portal
+  scope: party
+  channel-seconds: 5
+events:
+  on-run-start:
+    abilities:
+      map:
+        type: boss_bar
+        id: expedition-map
+        title: '{dungeon_minimap}'
+        color: GREEN
+        style: SOLID
+        progress: full
