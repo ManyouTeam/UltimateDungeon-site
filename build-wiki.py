@@ -96,6 +96,8 @@ def render_header(template, current, home, book, other):
     header = BeautifulSoup(template, "html.parser").header
     for link in header.select("a[href]"):
         href = link["href"]
+        if urlsplit(href).scheme or urlsplit(href).netloc:
+            continue
         if link.has_attr("data-language-switch"):
             link["href"] = relative(current, other)
         elif href.startswith("#"):

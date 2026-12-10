@@ -35,7 +35,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 37px); font-size: .9rem; color: var(--muted); }
 nav a:hover, footer a:hover { color: var(--gold); }
 .nav-start { border: 1px solid #735b96; color: #e0cbff; padding: 7px 14px; }
-.nav-start[aria-disabled="true"] { color: var(--muted); border-color: var(--line); white-space: nowrap; }
 .hero { position: relative; isolation: isolate; overflow: hidden; background: #160f22; }
 .hero-art {
   position: absolute; inset: 0 0 0 max(27%, calc((100% - 1120px)/2 + 280px)); z-index: -2;
@@ -83,6 +82,7 @@ h1 > span { display: block; color: var(--purple); }
 figcaption { padding-top: 8px; text-align: center; color: var(--muted); font-size: .8125rem; }
 .setup { display: grid; grid-template-columns: 1fr 1.48fr; gap: clamp(26px, 7vw, 95px); }
 .setup-intro { margin: 10px 0 20px; }
+.download-source { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .qq { margin-top: 15px; font-size: .875rem; }
 .qq b { color: var(--gold); font-family: var(--mono); }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: setup; }
