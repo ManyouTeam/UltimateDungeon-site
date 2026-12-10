@@ -1,14 +1,12 @@
 # 🚀快速上手与默认包架构蓝图
 
-本页分为两部分：
-1. **5 文件最小可运行内容包**：从零搭建一个可通过 `/dungeon reload` 全部校验并直接开本游玩的最小内容包。
-2. **双内置内容包架构蓝图**：对比拆解内置的 **Mossdeep（苔井矿谷）** 与 **Greyward（灰垣旧城）**，帮助你按需求选择合适的配置路线。
+本页先带你用 **5 个文件**搭出一个能直接通过 `/dungeon reload` 校验并开本游玩的最小内容包，再对比拆解内置的 **Mossdeep（苔井矿谷）** 与 **Greyward（灰垣旧城）**，方便你在正式设计地牢前选定参考蓝图。
 
 ---
 
 ## 第一部分：5 文件最小可运行内容包
 
-在 `plugins/UltimateDungeon/pack/` 下新建文件夹 `my_crypt/`，放入以下 5 个核心文件：
+在 `plugins/UltimateDungeon/pack/` 下新建 `my_crypt/` 目录，依次放入下面 5 个文件：
 
 ```text
 plugins/UltimateDungeon/pack/my_crypt/
@@ -23,10 +21,12 @@ plugins/UltimateDungeon/pack/my_crypt/
 ```
 
 {% hint style="info" %}
-以下 5 文件示例复用了内置 `mossdeep` 包中的默认遭遇（`mossdeep_watch`）、战利品（`mossdeep_satchel` / `mossdeep_cache`）与击杀类目标（若你删掉了内置包，文末也附带了 3 个可直接粘贴的独立 `objectives/`、`encounters/`、`loot/` 最小文件）。
+为了让示例尽量精简，下面直接复用了内置 `mossdeep` 包中的目标（`mossdeep_delvers`）、遭遇（`mossdeep_watch`）和战利品表（`mossdeep_satchel` / `mossdeep_cache`）。如果你已经移除 `mossdeep`，可以参考文末的独立配置说明替换为自定义文件。
 {% endhint %}
 
-### 1. `pack.yml`
+### 1. 内容包清单：`pack.yml`
+
+声明内容包的唯一 ID、版本号与启用状态：
 
 ```yaml
 id: my_crypt
@@ -35,9 +35,9 @@ schema: 1
 enabled: true
 ```
 
-### 2. `rooms/my_crypt_start.droom.json`（起点房）
+### 2. 起点房：`rooms/my_crypt_start.droom.json`
 
-一间 `11×7×11` 的石室，东侧开 1 扇 `3×3` 门洞，内含 1 个必填的 `start` 出生点：
+一间 `11×7×11` 的石室，东侧开一扇 `3×3` 门洞，并在中央放置必填的 `start` 出生点：
 
 ```json
 {
@@ -85,9 +85,9 @@ enabled: true
 }
 ```
 
-### 3. `rooms/my_crypt_hall.droom.json`（普通战斗/宝箱房）
+### 3. 普通战斗与宝箱房：`rooms/my_crypt_hall.droom.json`
 
-一间东西双向连通的 `11×7×11` 石厅，内置 1 个刷怪点（`mob`）与 1 个宝箱点（`loot`，使用 `CHEST` 契约槽位 `@chest`）：
+一间东西双向连通的 `11×7×11` 石厅，内置 1 个刷怪点（`mob`）和 1 个宝箱点（`loot`，使用 `CHEST` 槽位 `@chest`）：
 
 ```json
 {
@@ -155,9 +155,9 @@ enabled: true
 }
 ```
 
-### 4. `themes/my_crypt.theme.yml`（主题调色板）
+### 4. 主题调色板：`themes/my_crypt.theme.yml`
 
-必须覆盖所有房间 `slotContracts` 中用到的槽位：
+为房间 `slotContracts` 中声明的全部材质槽位分配实际方块：
 
 ```yaml
 formatVersion: 1
@@ -190,9 +190,9 @@ palette:
         weight: 1
 ```
 
-### 5. `profiles/my_crypt.yml`（地牢档案）
+### 5. 地牢档案：`profiles/my_crypt.yml`
 
-包含所有必填顶层键；这里采用 `extraction.method: anywhere`（无需在起点房额外放置撤离方块），若想改为定点/传送门撤离，可在起点房添加 `extraction` POI：
+把房间、主题、目标、遭遇、战利品与撤离方式组装成可开局的档案。示例使用 `extraction.method: anywhere`（无需在起点房放置撤离方块）；如果改为定点或传送门撤离，记得在起点房补充 `extraction` POI。
 
 ```yaml
 id: my_crypt
@@ -226,43 +226,42 @@ extraction:
   channel-seconds: 3
 ```
 
-保存后在游戏内执行 `/dungeon reload`，无报错后即可执行 `/dungeon start my_crypt` 体验！
+保存后在游戏内执行 `/dungeon reload`，校验通过后运行 `/dungeon start my_crypt` 即可进入体验。
 
 {% hint style="tip" %}
-**完全不依赖内置包的 3 个补充文件**：如果你移除了 `mossdeep`，只需在 `my_crypt/` 下额外创建：
-* `objectives/my_crypt_kill.yml`：`id: my_crypt_kill`、`type: kill`、`target: 6`、`completion: extract`
-* `encounters/my_crypt_mobs.yml`：`id: my_crypt_mobs`、`provider: vanilla`、`min-count: 2`、`max-count: 3`、`mobs: { ZOMBIE: 3, SKELETON: 2 }`
-* `loot/my_crypt_loot.yml`：`id: my_crypt_loot`、`rolls: 2`、`entries: { bread: { weight: 1, item: { material: BREAD, amount: 4 } } }`
-
-然后把 `profiles/my_crypt.yml` 中的 `objective`、`encounter`、`loot.chest`、`loot.completion` 分别指向这三个 ID 即可。
+**完全不依赖内置包的做法**
+如果你删除了 `mossdeep`，只需在 `my_crypt/` 中补建以下三类文件，再将 `profiles/my_crypt.yml` 里的 `objective`、`encounter`、`loot.chest` 与 `loot.completion` 指向对应 ID 即可：
+* `objectives/`：任选一种[地牢目标](../objectives/README.md)（例如无需额外目标房的 `custom` 或 `scavenger` 目标）。
+* `encounters/`：一份基础原版刷怪[遭遇生成表](../entities-and-encounters/encounters.md)。
+* `loot/`：一份宝箱/通关共用的[战利品表](../loot-and-keys/loot-tables.md)。
 {% endhint %}
 
 ---
 
-## 第二部分：双内置内容包架构蓝图对比
+## 第二部分：双内置内容包架构蓝图
 
-UltimateDungeon 内置了两套风格迥异的完整工业级内容包，几乎覆盖了插件的全部能力。新建地牢前，建议先看清两套蓝图的定位差异：
+UltimateDungeon 自带两套风格完全不同的完整内容包，几乎覆盖了插件的全部功能。动手设计自己的地牢前，可以先对比两者的路线差异：
 
-| 架构维度 | Mossdeep（苔井矿谷） | Greyward（灰垣旧城） |
+| 设计维度 | Mossdeep（苔井矿谷） | Greyward（灰垣旧城） |
 | :--- | :--- | :--- |
-| **核心题材** | 地下多层溶洞矿谷（5 层递进深度） | 开放式地面废墟城镇 + 嵌套 B1 下水道 |
-| **背景地形（`terrains/`）** | `mossdeep-rock`：全高度实心岩石（`clamp: [2047, 2047]`）+ `stone`/`deepslate` 地层 + `adaptation.mode: bury` | `greyward-paving`：地表石板铺地（`level: 84`）+ `patch-size: 5` 拼花调色板 + `bury` + **`preserve-surface-margins: true`** |
-| **布局拓扑（`layout`）** | **5 层（`layout.floors` + `layout.descent`）**：`canopy` → `cavern` 用 `connection.type: hub`，由两条竖井接入同一个枢纽；`forge` → `glacier` → `roots` 各用 `connection.type: shaft` 接到上一层 | **单层街区 + 嵌套子地牢（`layout.sub-dungeon`）**：地面开启 `loops.maximum-length: 0` 与 **`connect-all-adjacent: true`** 直接打通相邻街道；地下通过 `sub-dungeon`（`branches: 2` + `waterway-junction-tag`）接出 2 条汇流下水道 |
-| **主题材质（`themes/`）** | 5 套楼层主题，大量使用 **`ROCK_SURFACE`** 契约 + `wall-noise` / `surface-noise` 雕刻自然洞壁与钟乳石 | 1 套城邦主题，侧重 `clustered` 聚类砖石、木梁、围栏与屋顶天际线 |
-| **房间构建方式** | DSL 几何体 + 附带 `.nbt` 细节资产 + `partLibraries` 部件组合 | DSL 几何体 + 完整 3D 展示模型插槽（`models/` + `modelSockets`）+ `floorZones` 区域清怪进度（`clear-display`） |
-| **目标体系（`objectives/`）** | 多目标池（`objective-pool`）：涵盖共鸣、击杀、寻路（`trail`）、寻物委托（`scavenger`）、宾果（`bingo`）、多阶段修复等 | 固定封印目标（`greyward_seals`），结合城镇地标（城堡、钟楼、监狱、大教堂、竞技场）探索 |
-| **房间机制与事件** | 丰富的全局随机房间事件（`room_events/`：7 种事件）+ 多个 `special-rooms` 机关房 + `affixes` 词缀池 | 重点地标 `combat-barriers` 战斗屏障 + 分区 `clear-display` 推进（钟楼三层闯关）+ 竞技场锁房波次（`special-rooms`） |
-| **怪物与战利品** | 跨楼层自定义怪物 + 矿脉采集（`on-vein-harvest`）+ 击杀掉铜币事件（`events.on-mob-kill`） | 独立 `mob_qualities/` 品质缩放 + 3 档 `chest_tiers/`（探索/补给/金库宝箱）+ `loot_qualities/` 装备品质 |
-| **撤离与 HUD** | `portal` 传送门撤离（`points: 5`）+ 双 BossBar（含 `{dungeon_minimap}`）+ `on-room-enter` 进房提示 | `portal` 传送门撤离（`points: 5`、`scope: party`）+ 双 BossBar（含 `{dungeon_minimap}`） |
+| **整体题材** | 5 层递进式地下溶洞矿谷 | 开放式地面废墟城镇 + B1 嵌套下水道 |
+| **背景地形（`terrains/`）** | `mossdeep-rock`：全高度实心岩石（`clamp: [2047, 2047]`）配合 `stone` / `deepslate` 地层与 `adaptation.mode: bury` | `greyward-paving`：地表石板铺地（`level: 84`、`patch-size: 5` 拼花）配合 `bury` 与 `preserve-surface-margins: true` |
+| **空间布局（`layout`）** | **5 层竖向探索**（`layout.floors` + `layout.descent`）：`canopy` → `cavern` 通过两条竖井接入同一 `hub` 枢纽；`forge` → `glacier` → `roots` 逐层通过 `shaft` 竖井下潜 | **地表街区 + 地下子地牢**（`layout.sub-dungeon`）：地面开启 `loops.maximum-length: 0` 与 `connect-all-adjacent: true` 打通相邻街道；地下通过 2 条汇流下水道分支衔接 |
+| **主题风格（`themes/`）** | 5 套独立楼层主题，大量使用 `ROCK_SURFACE` 契约与 `wall-noise` / `surface-noise` 雕刻自然洞壁和钟乳石 | 1 套城邦主题，以 `clustered` 聚类砖石、木梁、围栏与屋顶天际线为主 |
+| **房间构建** | 几何原语 + 附带 `.nbt` 细节结构 + `partLibraries` 部件组合 | 几何原语 + 3D 展示模型插槽（`models/` + `modelSockets`）+ `floorZones` 分区清怪进度（`clear-display`） |
+| **目标玩法（`objectives/`）** | 多目标加权池（`objective-pool`）：涵盖共鸣、击杀、寻路（`trail`）、拾荒委托（`scavenger`）、宾果（`bingo`）与阶段修复 | 固定主线目标（`greyward_seals`），围绕城堡、钟楼、监狱、大教堂、竞技场等地标展开探索 |
+| **机制与事件** | 7 种全局随机房间事件（`room_events/`）+ 多个 `special-rooms` 机关房 + `affixes` 词缀池 | 地标 `combat-barriers` 战斗屏障 + 钟楼三层分区推进（`clear-display`）+ 竞技场锁房波次（`special-rooms`） |
+| **怪物与战利品** | 跨楼层自定义怪物 + 矿脉采集（`on-vein-harvest`）+ 击杀掉铜币（`events.on-mob-kill`） | 独立 `mob_qualities/` 品质缩放 + 3 档 `chest_tiers/`（探索 / 补给 / 金库）+ `loot_qualities/` 装备品质 |
+| **撤离与 HUD** | `portal` 传送门撤离（5 个点位）+ 双 BossBar（含 `{dungeon_minimap}`）+ `on-room-enter` 进房提示 | `portal` 传送门撤离（5 个点位、`scope: party`）+ 双 BossBar（含 `{dungeon_minimap}`） |
 
 ---
 
-## 配置路线图（按阶段查文档）
+## 推荐配置顺序
 
-建议按以下顺序逐步完善你的内容包：
+完善一个正式内容包时，建议按以下五个阶段逐步推进：
 
 1. **搭骨架**：先阅读[地牢档案配置](../profiles/README.md)、[入场、背包与经济](../profiles/entry-and-economy.md)与[背景地形配置](../profiles/terrain.md)，确定地牢是地下实心挖空还是地表开放城镇。
-2. **定拓扑**：前往[布局、规模与多层结构](../profiles/layout-and-floors.md)与[世界边界与缩圈](../profiles/world-border.md)，设计单层、多层竖井、嵌套子地牢或 Jigsaw 拼图结构。
-3. **造房间与主题**：参考[房间模板概览](../rooms/README.md)（几何、连接器、POI、部件库、外部结构导入与 MCP 工具）、[主题调色板](../themes/README.md)和[3D 展示模型](../display-models.md)。
-4. **填玩法**：依次配置[地牢目标系统](../objectives/README.md)、[怪物与遭遇](../entities-and-encounters/README.md)、[战利品、宝箱与撤离](../loot-and-keys/README.md)、[词缀系统](../affixes/README.md)。
-5. **加机关与演出**：最后用[房间绑定、事件与 HUD](../profiles/rooms-and-hud.md)、[随机事件与特殊房间](../room-events/README.md)和[Power 系统](../powers/README.md)打磨战斗屏障、锁房波次、BossBar 与音效粒子演出。
+2. **定拓扑**：前往[布局、规模与多层结构](../profiles/layout-and-floors.md)与[世界边界与缩圈](../profiles/world-border.md)，规划单层、多层竖井、嵌套子地牢或 Jigsaw 拼图结构。
+3. **建房间与主题**：参考[房间模板概览](../rooms/README.md)（几何、连接器、POI、部件库、外部结构导入与 MCP 工具）、[主题调色板](../themes/README.md)和[3D 展示模型](../display-models.md)。
+4. **填玩法**：依次补齐[地牢目标系统](../objectives/README.md)、[怪物与遭遇](../entities-and-encounters/README.md)、[战利品、宝箱与撤离](../loot-and-keys/README.md)以及[词缀系统](../affixes/README.md)。
+5. **加机关与演出**：最后通过[房间绑定、事件与 HUD](../profiles/rooms-and-hud.md)、[随机事件与特殊房间](../room-events/README.md)和[Power 系统](../powers/README.md)打磨战斗屏障、锁房波次、BossBar 以及音效粒子效果。
