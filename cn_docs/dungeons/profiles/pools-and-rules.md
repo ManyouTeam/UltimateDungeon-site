@@ -82,6 +82,23 @@ affixes:
 
 > 遭遇与宝箱战利品表的完整 5 级覆盖优先级链（逐 POI → 模板 `profile` → 房间级绑定 → 楼层默认 → 档案默认）详见[房间绑定、内联事件与 HUD](rooms-and-hud.md#房间内容绑定room-bindings)；钥匙与 `dungeon-only` 物品的带出规则见[钥匙机关与带出规则](../loot-and-keys/keys-and-extraction.md)。
 
+### 通关与房间奖励界面
+
+在档案已有的 `loot` 节中添加 `completion-ui`，给成功通关的玩家额外一次领奖界面。原有物品奖励仍由 `loot.completion` 发放。
+
+```yaml
+loot:
+  chest: ruins_chest
+  completion: ruins_clear
+  completion-ui: 'flipcard:ruins_bonus'
+```
+
+特殊房间可在 `room_finish` 中设置 `reward-ui`，写法与 `completion-ui` 相同，例如 SpinToWin 转盘 `'spintowin:wheels/ruins_bonus'`（转盘界面需 ArcMenu）。抽取次数、价格和奖品由对应插件控制；地牢奖励要免费时，请使用专门配置的免费界面。
+
+玩家出本且原背包恢复后，插件尝试打开一个待领取的界面。使用 Velocity 时把翻牌、转盘插件装在入口服，Worker 会通过共享背包目录保留资格。没能弹出或还有其他待领取奖励时，在副本外运行 `/dungeon rewards`。一次奖励对应一次开界面机会，不限制界面内的抽取次数。
+
+如果打开界面时服务端中断，资格仍在玩家背包记录的 `reward-uis` 中。为避免重复发奖，带有 `reward-uis-opening` 标记的条目不会自动重试；服主确认外部插件未发奖后，可在关服时仅清除该条对应的标记。
+
 ---
 
 ## 难度与词缀（`difficulty` & `affixes`）

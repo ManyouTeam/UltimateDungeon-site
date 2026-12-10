@@ -26,6 +26,21 @@
 
 ---
 
+## EnchantmentSlots 战利品
+
+宝箱、房间奖励和通关奖励都可以用现有的 ItemFormat™ 字段抽取扩槽物品、卸附魔物品或移槽物品：
+
+```yaml
+entries:
+  expansion_scroll:
+    weight: 4
+    item:
+      hook-plugin: EnchantmentSlots
+      hook-item: 'extra-slot;;A'
+```
+
+`;;` 前面填类型：`extra-slot`（扩槽）、`deenchant`（卸附魔）或 `remove-slot`（移槽）。后面填 EnchantmentSlots 对应目录 `extra_slot_items/`、`deenchant_items/` 或 `remove_slot_items/` 内不带 `.yml` 的文件名，区分大小写。奖励保留 EnchantmentSlots 原本的物品识别数据；找不到指定物品时，按普通 ItemFormat™ 规则使用石头兜底。修改 EnchantmentSlots 的物品定义后，请执行 `/dungeon reload`。
+
 ## 动态装备配置（`dynamic`）
 
 当条目包含 `dynamic` 节时，抽中该条目后会先从 `tier.quality-profile` 中抽取一个品质档位（详见[战利品品质档案](loot-qualities.md)），再严格按以下顺序对模板物品进行动态加工：

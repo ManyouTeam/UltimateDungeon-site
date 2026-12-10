@@ -28,5 +28,5 @@
 
 答：
 * 玩家在 `entry.reconnect-grace-seconds` 宽限时间内重新登录，会自动回到原副本继续游戏（跨服模式下 Velocity 也会自动将其送回原副本服）。
-* 结算时如果玩家背包空间不足，未发放的战利品会暂存到待领取队列，玩家可在安全区执行 `/dungeon rewards` 领取。
+* 结算时如果玩家背包空间不足，未发放的战利品以及排队中的 FlipCard / SpinToWin 奖励界面会暂存到待领取队列，玩家可在安全区执行 `/dungeon rewards` 领取或打开。
 * 如果因为异常情况导致玩家仍处于未恢复的背包事务中，管理员可使用 `/dungeon admin recover <玩家名>` 手动恢复其原背包。

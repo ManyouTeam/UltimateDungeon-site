@@ -14,7 +14,7 @@ Mojang 经常调整物品类型（material）、附魔、药水等内容的 ID�
 
 ### 挂钩插件（hook-plugin）
 
-可能值：`EcoItems, EcoArmor, MMOItems, ItemsAdder, Oraxen, MythicMobs, eco, NeigeItems, ExecutableItems, Nexo, CraftEngine`.&#x20;
+可能值：`EcoItems, EcoArmor, MMOItems, ItemsAdder, Oraxen, MythicMobs, eco, NeigeItems, ExecutableItems, Nexo, CraftEngine, EnchantmentSlots`.&#x20;
 
 ```yaml
 hook-plugin: MMOItems
@@ -43,6 +43,8 @@ hook-item: AXE;;TEST_AXE
 ```
 
 `CraftEngine` 填 `命名空间;;物品 ID`。
+
+`EnchantmentSlots` 填 `extra-slot;;<ID>`、`deenchant;;<ID>` 或 `remove-slot;;<ID>`，其中 `<ID>` 为 `extra_slot_items/`、`deenchant_items/` 或 `remove_slot_items/` 目录下不带 `.yml` 的文件名（区分大小写）。
 
 {% hint style="info" %}
 **先停一下！** 如果你只是要从自定义物品插件里取物品，光靠 `hook-plugin` 和 `hook-item` 就够了。若你的自定义物品插件没有被支持，请改用对应命令。下面这些选项都是给原版物品用的：在这里重复设置会覆盖物品相关属性，结果得到的物品就和自定义物品插件里的那个不一样了。

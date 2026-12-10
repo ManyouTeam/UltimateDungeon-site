@@ -1,6 +1,6 @@
 # 🛠️ Advanced room control abilities
 
-The plugin provides four advanced room abilities: `room_players`, `room_world`, `room_objects`, and `room_control`. Like the [20 basic abilities](room-abilities.md), they work only under `on-flow-*`. An omitted `anchor` is the current control or the event's primary POI.
+The plugin provides four advanced room abilities: `room_players`, `room_world`, `room_objects`, and `room_control`. Like the [22 basic abilities](room-abilities.md), they work only under `on-flow-*`. An omitted `anchor` is the current control or the event's primary POI.
 
 ## `room_players`
 

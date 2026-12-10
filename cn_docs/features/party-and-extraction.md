@@ -55,4 +55,4 @@
 
 * **断线重连**：运行期间掉线的玩家，只要在 `entry.reconnect-grace-seconds`（默认 120 秒）内重新登录，会自动传回原副本世界继续游戏并恢复 Boss Bar 与倒计时（跨服模式下 Velocity 会优先路由回原 Worker 服）。
 * **队伍重生点与生命**：若房间 Power（`room_players`）设置了 `CHECKPOINT` 和额外 `LIVES`，阵亡时会消耗 1 次生命在检查点复活；队友也可通过 `REVIVE` 复活倒地玩家。
-* **离场清理与领奖**：结算时自动剥离全部钥匙（`key-id`）、任务遗物/委托样本以及 `dungeon-only: true` 物品（含容器内嵌套物品），还原原背包后发放本局战利品与 `loot.completion` 通关奖励。若玩家背包空间不足，未发放的奖励会暂存至待领取队列，返回安全区后输入 `/dungeon rewards` 即可领取。
+* **离场清理与领奖**：结算时自动剥离全部钥匙（`key-id`）、任务遗物/委托样本以及 `dungeon-only: true` 物品（含容器内嵌套物品），还原原背包后发放本局战利品与 `loot.completion` 通关奖励，并按配置自动打开一次已获得的 FlipCard / SpinToWin 奖励界面（`loot.completion-ui` / `room_finish.reward-ui`）。若背包空间不足或还有多个排队中的奖励界面，未发放的奖励会暂存至待领取队列，返回安全区后输入 `/dungeon rewards` 即可继续领取或打开。

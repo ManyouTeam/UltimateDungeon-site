@@ -8,7 +8,7 @@ UltimateDungeon 采用原子文件写入（临时文件 + `fsync` + `ATOMIC_MOVE
 
 | 路径 | 格式 | 存储内容与用途 |
 | --- | --- | --- |
-| `data/inventories/<UUID>.yml` | YAML（`schema: 1`） | 原背包快照、待恢复事务、未领取的奖励和通关记录 |
+| `data/inventories/<UUID>.yml` | YAML（`schema: 1`） | 原背包快照、待恢复事务、未领取的溢出奖励、排队中的奖励界面（`reward-uis` / `reward-uis-opening`）和通关记录 |
 | `data/inventories/loadouts/` | YAML | 玩家保存的限装携带方案 |
 | `data/run-completions/<RunUUID>.yml` | YAML（`schema: 1`） | 通关档案 ID、物品编码标识及各队员待结算的奖励 |
 | `data/run-fees/<FeeUUID>.yml` | YAML（`schema: 1`） | 入场费事务，记录付款人、费用类型、金额和退款状态 |

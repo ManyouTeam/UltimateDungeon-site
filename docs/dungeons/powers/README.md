@@ -2,7 +2,7 @@
 
 The Power engine drives affixes, global profile events (`events`), objectives (`objectives`), chest traps, random room events (`room_events/`), and special-room mechanics (`special-rooms`).
 
-This page covers attachment, top-level fields, execution, batching, and per-ability gates. See the [53 built-in triggers](triggers.md), [selectors, 20 conditions, and 5 modifiers](conditions-and-modifiers.md), [25 general-purpose abilities](abilities.md), [20 room flow, interaction, and combat abilities](room-abilities.md), and [4 advanced room control abilities](room-advanced-abilities.md). For full mounting examples, see [room events and special rooms](../room-events/README.md).
+This page covers attachment, top-level fields, execution, batching, and per-ability gates. See the [53 built-in triggers](triggers.md), [selectors, 20 conditions, and 5 modifiers](conditions-and-modifiers.md), [25 general-purpose abilities](abilities.md), [22 room flow, interaction, and combat abilities](room-abilities.md), and [4 advanced room control abilities](room-advanced-abilities.md). For full mounting examples, see [room events and special rooms](../room-events/README.md).
 
 ## Attachment and file structure
 

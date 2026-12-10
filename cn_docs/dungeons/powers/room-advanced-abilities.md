@@ -3,7 +3,7 @@
 本页将 4 个高自由度房间能力——**`room_players`**、**`room_world`**、**`room_objects`**、**`room_control`**——彻底拆解到每一个 `operation` / `kind` 操作层，列出所有专用参数、合法值、约束与示例。
 
 {% hint style="info" %}
-与 [20 种基础 `room_*` 能力](room-abilities.md) 相同，本页全部 4 种能力**仅可在 `on-flow-*` 触发器下使用**。`anchor` 省略时默认取当前交互控制点或事件主锚点 POI。
+与 [22 种基础 `room_*` 能力](room-abilities.md) 相同，本页全部 4 种能力**仅可在 `on-flow-*` 触发器下使用**。`anchor` 省略时默认取当前交互控制点或事件主锚点 POI。
 {% endhint %}
 
 ---
@@ -454,7 +454,7 @@ trigger_boss_phase2:
 
 ## 相关页面
 
-* [房间流程、交互与战斗能力（20 种基础 `room_*`）](room-abilities.md)
+* [房间流程、交互与战斗能力（22 种基础 `room_*`）](room-abilities.md)
 * [内置触发器完整索引（53 个）](triggers.md)
 * [选择器、条件与事件修改器](conditions-and-modifiers.md)
 * [通用能力参考（25 种）](abilities.md)

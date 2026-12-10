@@ -108,7 +108,7 @@ UltimateDungeon 共内置 **53 个触发器**（**52 个静态触发器** + **1 
 
 | 触发器键 | 何时派发 | 上下文（`PLAYER` / `location`） | 备注与约束 |
 | --- | --- | --- | --- |
-| `on-flow-ready` | 房间构建完成并初始化事件/机关时派发（每房间实例仅触发 1 次） | **无 `PLAYER`**；无事件 `location` | 适合执行 `room_world`（如 `PUSH`/`ACCESS`/`SET`）、`room_objects` 初始化 |
+| `on-flow-ready` | 房间构建完成并初始化事件/机关时派发（每房间实例仅触发 1 次） | **无 `PLAYER`**；无事件 `location` | 适合执行 `room_world`（如 `PUSH`/`ACCESS`/`SET`）、`room_objects`、`room_totem` 与 `room_archeology` 初始化 |
 | `on-flow-enter` | 玩家踏入该房间范围时派发（若此前被其他锁房事件延后，解封后补发） | 有 `PLAYER`；无事件 `location` | 若需只在首次踏入提示，优先用 `on-flow-first-enter` |
 | `on-flow-first-enter` | 该房间首次有玩家踏入时派发（整局仅 1 次） | 有 `PLAYER`；有事件 `location`（玩家踏入位置） | 常用于发送首次进房提示或开场演出 |
 | `on-flow-reenter` | 玩家再次进入此前已被访问过的该房间时派发 | 有 `PLAYER`；有事件 `location`（玩家踏入位置） | — |

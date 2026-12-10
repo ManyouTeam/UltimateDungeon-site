@@ -6,7 +6,7 @@ UltimateDungeon uses the following files and directories under `plugins/Ultimate
 * `config.yml` → `display-models`: The global DisplayMotion switch and per-run model-part budgets. See [3D display models and animation](../dungeons/display-models.md).
 * `languages/`: Language files, including `en_US.yml` and `zh_CN.yml` by default. Set the default in `config-files.language` and enable `per-player-language` as needed. See [Advanced language management](../features/advanced-language-managment.md).
 * `pack/`: Dungeon content packs as directories or ZIP archives that contain `pack.yml`. See [Content packs](../dungeons/content-packs/README.md). On first startup, the plugin installs `pack/mossdeep/`.
-* `general_configs/`: Standalone dungeon definitions. Shares the same registry as `pack/`. Use it for individual custom definitions.
+* `general_configs/`: Standalone dungeon definitions. Shares the same registry as `pack/`. Use it for individual custom definitions. Startup creates any missing top-level content subdirectories without writing sample configs or overwriting existing files.
 * `menus/`: Inventory menus. See [Menu configuration](../menus/menus.md).
 * `items/`: Items saved with `/dungeon saveitem` and referenced by ID from ItemFormat.
 * `previews/`: Layouts exported with `/dungeon template layout`.

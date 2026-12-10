@@ -1,6 +1,6 @@
-# ⚙️ Room flow, interaction, and combat abilities (20)
+# ⚙️ Room flow, interaction, and combat abilities (22)
 
-The plugin provides these 20 basic `room_*` abilities for [random room events](../room-events/room-events.md) and [special rooms](../room-events/special-rooms.md). Use them only under `on-flow-*`; using them in profile `events:`, objective `powers:`, or other triggers fails loading. For abilities with `anchor`, the default is the current interaction point or the event's primary POI. To override it, use a POI ID in the room template.
+The plugin provides these 22 basic `room_*` abilities for [random room events](../room-events/room-events.md) and [special rooms](../room-events/special-rooms.md). Use them only under `on-flow-*`; using them in profile `events:`, objective `powers:`, or other triggers fails loading. For abilities with `anchor`, the default is the current interaction point or the event's primary POI. To override it, use a POI ID in the room template.
 
 ## Stage, timing, and progress
 
@@ -58,6 +58,8 @@ begin_channel:
 ### `room_finish`
 
 Sets stage `complete`, releases the room lock, and cleans up remaining event mobs unless `keep-encounter: true`. Optional `label` sets the completed control text; `unlock: true` unlocks the room's `reward` chest. Both Boolean options default to false.
+
+Set `reward-ui: 'flipcard:<id>'` or `'spintowin:<id>'` to earn one menu opening per active player present when the room is first completed. The menu opens after a successful exit and inventory restoration. See [completion and room reward menus](../profiles/pools-and-rules.md#completion-and-room-reward-menus).
 
 ```yaml
 complete_room:
@@ -286,6 +288,21 @@ Only under `on-flow-ready`. Registers a MythicTotem altar in a protected room an
 * `slots`: Maps `1–64` distinct non-physical `anchor` POI IDs to solid, non-falling vanilla block materials matching `totem`.
 
 See [Build a totem in a protected dungeon](mythic-totem.md) for full examples and protection rules.
+
+### `room_archeology`
+
+In `on-flow-ready`, place a CustomArcheology block at a non-physical `anchor` POI in an empty cell. Provide the matching CustomArcheology brush through the starter kit or another in-run item source. The referenced block must have respawning disabled.
+
+```yaml
+on-flow-ready:
+  abilities:
+    ruin_dig:
+      type: room_archeology
+      anchor: excavation
+      block: suspicious_stone
+```
+
+Install the matching CustomArcheology 2.3.1 build and its PacketEvents dependency. Placed blocks are protected against breaking and explosions, and runs defaulting to `ADVENTURE` mode automatically switch players to `SURVIVAL` mode when a room uses a valid `room_archeology` block. Brushing a dungeon-placed block drops run loot that can be taken out on a successful exit. Each point can be excavated once per run. Resetting the room or unloading the instance removes only the blocks the dungeon placed, even if another archeology block has replaced one at the same coordinates.
 
 ## Combat, effects, and actions
 

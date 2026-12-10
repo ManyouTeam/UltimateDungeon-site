@@ -12,7 +12,7 @@ The built-in providers are listed below. [ItemBridge](../itembridge.md) supports
 
 ### Provider (`hook-plugin`)
 
-Valid values: `EcoItems, EcoArmor, MMOItems, ItemsAdder, Oraxen, MythicMobs, eco, NeigeItems, ExecutableItems, Nexo, CraftEngine`.
+Valid values: `EcoItems, EcoArmor, MMOItems, ItemsAdder, Oraxen, MythicMobs, eco, NeigeItems, ExecutableItems, Nexo, CraftEngine, EnchantmentSlots`.
 
 ```yaml
 hook-plugin: MMOItems
@@ -30,6 +30,7 @@ hook-item: AXE;;TEST_AXE
 ```
 
 * `CraftEngine`: `namespace;;item-id`.
+* `EnchantmentSlots`: `extra-slot;;<id>`, `deenchant;;<id>`, or `remove-slot;;<id>`, where `<id>` is the case-sensitive filename without `.yml` from `extra_slot_items/`, `deenchant_items/`, or `remove_slot_items/`.
 
 To obtain an unmodified custom item, set only `hook-plugin` and `hook-item`. For an unsupported provider, use its own item command. The vanilla options below can overwrite attributes of the provider's item.
 

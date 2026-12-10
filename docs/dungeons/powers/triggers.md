@@ -86,7 +86,7 @@ Attach these 19 fixed triggers and one dynamic family through [random room event
 
 | Trigger | When fired | Context and constraints |
 | --- | --- | --- |
-| `on-flow-ready` | Room construction finishes and the mechanic initializes, once per room | No player or position. Useful for initializing `room_world` (`PUSH`, `ACCESS`, `SET`) or `room_objects`. |
+| `on-flow-ready` | Room construction finishes and the mechanic initializes, once per room | No player or position. Useful for initializing `room_world` (`PUSH`, `ACCESS`, `SET`), `room_objects`, `room_totem`, or `room_archeology`. |
 | `on-flow-enter` | Player enters the room bounds; deferred when another mechanic locks it, replayed when unlocked | Player; no position. Use first-enter for one-time prompts. |
 | `on-flow-first-enter` | First player enters this room, once per run | Player and entry position. Useful for greeting or introduction. |
 | `on-flow-reenter` | Player returns to this previously visited room | Player and entry position |

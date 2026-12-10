@@ -8,7 +8,7 @@ UltimateDungeon 的 **Power 引擎**负责驱动词缀效果、档案全局事�
 * [内置触发器完整索引](triggers.md)：全部 **53 个内置触发器**（52 个静态触发器 + `on-flow-signal-<名称>`）的派发时机、上下文与挂载限制
 * [选择器、条件与事件修改器](conditions-and-modifiers.md)：实体与位置选择器、**20 种** Power 条件与 **5 种**事件数值修改器
 * [通用能力参考](abilities.md)：全部 **25 种**公开通用能力（流程控制、状态变量、实体/视听效果、副本控制）
-* [房间流程、交互与战斗能力](room-abilities.md)：**20 种**基础 `room_*` 房间能力（含 `room_trade` 商人交易详解）
+* [房间流程、交互与战斗能力](room-abilities.md)：**22 种**基础 `room_*` 房间能力（含 `room_trade` 商人交易、`room_totem` 与 `room_archeology` 详解）
 * [房间高级控制能力](room-advanced-abilities.md)：**4 种**高级 `room_*` 能力（`room_players`、`room_world`、`room_objects`、`room_control`）按操作层详解
 
 要在禁建地牢中让玩家摆图腾，请参阅 [MythicTotem 祭坛示例](mythic-totem.md)。
@@ -150,6 +150,6 @@ on-encounter-damage:
 * [内置触发器完整索引（53 个）](triggers.md)
 * [选择器、条件与事件修改器](conditions-and-modifiers.md)
 * [通用能力参考（25 种）](abilities.md)
-* [房间流程、交互与战斗能力（20 种）](room-abilities.md)
+* [房间流程、交互与战斗能力（22 种）](room-abilities.md)
 * [房间高级控制能力（4 种操作层详解）](room-advanced-abilities.md)
 * [房间事件与特殊房间总览](../room-events/README.md)

@@ -8,7 +8,7 @@ Paths are relative to `plugins/UltimateDungeon/`. All runtime state goes under `
 
 | Path | Format | Contents |
 | --- | --- | --- |
-| `data/inventories/<UUID>.yml` | YAML (`schema: 1`) | Original inventory snapshots, pending restores, unclaimed rewards, and completion records |
+| `data/inventories/<UUID>.yml` | YAML (`schema: 1`) | Original inventory snapshots, pending restores, unclaimed overflow rewards, queued reward menus (`reward-uis` / `reward-uis-opening`), and completion records |
 | `data/inventories/loadouts/` | YAML | Player-saved limited-gear loadouts |
 | `data/run-completions/<RunUUID>.yml` | YAML (`schema: 1`) | Completed profile ID, item codec ID, and rewards awaiting settlement for each party member |
 | `data/run-fees/<FeeUUID>.yml` | YAML (`schema: 1`) | Entry fee transactions, including payer, fee type, amount, and refund status |

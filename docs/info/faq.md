@@ -26,5 +26,5 @@ Quest keys with `key-id`, objective relics and samples, and items with `dungeon-
 ## What if a player disconnects or receives only some rewards because their inventory was full?
 
 * Rejoin within `entry.reconnect-grace-seconds` to return to the same run. In cross-server mode, Velocity also sends the player back to the same worker.
-* Loot that did not fit at settlement is queued. Players can claim it in a safe area with `/dungeon rewards`.
+* Loot that did not fit at settlement, as well as queued FlipCard or SpinToWin reward menus, remain pending. Players can claim items or open queued reward menus in a safe area with `/dungeon rewards`.
 * If an error leaves an unrestored inventory transaction, an administrator can restore the original inventory with `/dungeon admin recover <player>`.

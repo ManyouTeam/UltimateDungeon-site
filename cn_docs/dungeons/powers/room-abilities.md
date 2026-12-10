@@ -1,6 +1,6 @@
-# ⚙️房间流程、交互与战斗能力（20 种基础 `room_*`）
+# ⚙️房间流程、交互与战斗能力（22 种基础 `room_*`）
 
-本页详细列出 **20 种基础 `room_*` 房间能力**，用于驱动 [随机房间事件](../room-events/room-events.md)（`room_events/`）与 [特殊房间](../room-events/special-rooms.md)（`special-rooms`）。
+本页详细列出 **22 种基础 `room_*` 房间能力**，用于驱动 [随机房间事件](../room-events/room-events.md)（`room_events/`）与 [特殊房间](../room-events/special-rooms.md)（`special-rooms`）。
 
 另外 4 种高级控制能力（`room_players`、`room_world`、`room_objects`、`room_control`）已拆分为操作层详解，请参阅 [房间高级控制能力](room-advanced-abilities.md)。
 
@@ -87,6 +87,7 @@ begin_channel:
 | `label` | 字符串 | 否 | `null` | 完成后控制点的新悬浮标签 |
 | `unlock` | 布尔 | 否 | `false` | 设为 `true` 时解锁当前房间的 `reward` 奖励箱 |
 | `keep-encounter` | 布尔 | 否 | `false` | `false` 时自动清理该事件未消灭的剩余怪物，设为 `true` 则保留 |
+| `reward-ui` | 字符串 | 否 | 无 | `'flipcard:<ID>'` 或 `'spintowin:<ID>'`。房间首次完成时，为当时在场且活跃的队员登记一次开界面机会；成功出本并恢复背包后才打开。 |
 
 ```yaml
 complete_room:
@@ -131,7 +132,7 @@ broadcast_arm:
 
 ---
 
-## 通行封锁、钥匙、交易与多人站位（5 种）
+## 通行封锁、钥匙、交易、站位、图腾与考古（7 种）
 
 ### 9. `room_close_passage`
 
@@ -379,11 +380,31 @@ coop_plates:
 
 完整示例与方块保护规则请参阅 [在禁建地牢里搭图腾](mythic-totem.md)。
 
+### 15. `room_archeology`
+
+在 `on-flow-ready` 放置考古方块。锚点必须是位于空格的非实体 `anchor` POI；`block` 填 CustomArcheology 中已禁用重生的方块 ID。通过起始物品或副本内奖励给玩家配套刷子。
+
+| 字段 | 类型 | 必填 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| `anchor` | 字符串 | 是 | 无 | 位于空格的非实体 `anchor` POI ID |
+| `block` | 字符串 | 是 | 无 | CustomArcheology 中已禁用重生的考古方块 ID |
+
+```yaml
+on-flow-ready:
+  abilities:
+    ruin_dig:
+      type: room_archeology
+      anchor: excavation
+      block: suspicious_stone
+```
+
+服端需安装配套的 CustomArcheology 2.3.1 构建及其 PacketEvents 依赖。已放置的考古方块受破坏与爆炸保护；若副本默认为 `ADVENTURE` 模式且房间包含有效的 `room_archeology` 方块，插件会自动将玩家切换为 `SURVIVAL` 模式。刷出的物品会进入本局战利品规则，拾取后可随成功撤离带出。每个点每局只能发掘一次；房间重置或副本卸载时只清理本局放置的考古方块，不会误清同坐标的替换方块。
+
 ---
 
 ## 战斗、伤害、药水、提示与动作（7 种）
 
-### 14. `room_spawn`
+### 16. `room_spawn`
 
 按当前房间事件或特殊房间配置的 `encounter` 与 `spawns` 刷怪点生成波次怪物（若当前已生成过未结束的遭遇则跳过）。
 
@@ -399,7 +420,7 @@ spawn_wave:
   count-uncredited-deaths: true
 ```
 
-### 15. `room_damage`
+### 17. `room_damage`
 
 对指定锚点半径范围内的所有在场活跃玩家造成伤害，并按是否命中分别发送消息。
 
@@ -411,7 +432,7 @@ spawn_wave:
 | `anchor` | 字符串 | 否 | 主锚点 | 伤害中心 POI ID |
 | `hit-message` / `miss-message` | 字符串 | 否 | `null` | 命中玩家 / 未命中玩家各自收到的提示（支持 `{lang:...}`） |
 
-### 16. `room_effect`
+### 18. `room_effect`
 
 为房间内所有当前在场活跃玩家施加原版药水效果。
 
@@ -421,7 +442,7 @@ spawn_wave:
 | `seconds` | 整数 | 否 | 读取事件 `seconds` | 持续秒数（`1 ~ 600`） |
 | `amplifier` | 整数 | 否 | `0` | 药水等级索引（`0 ~ 10`，`0` 为 I 级） |
 
-### 17. `room_message`
+### 19. `room_message`
 
 向触发玩家或全房在场玩家发送状态提示消息，`message` 与 `key` 必须且只能配置其中一项。
 
@@ -440,7 +461,7 @@ spawn_wave:
 * `{target}`：目标数（受 `sequence` 控制）。
 * `{missing}`：缺失的前置探索房间标签列表。
 
-### 18. `room_sound` & 19. `room_particle`
+### 20. `room_sound` & 21. `room_particle`
 
 在房间指定锚点播放音效或生成无额外数据的粒子：
 
@@ -449,7 +470,7 @@ spawn_wave:
 | `room_sound` | `sound`（命名空间音效键，如 `minecraft:block.bell.use`） | `volume: 1.0`（`0 ~ 5`）、`pitch: 1.0`（`0 ~ 2`）、`anchor` |
 | `room_particle` | `particle`（无额外数据的 Bukkit `Particle` 枚举）、`count`（`1 ~ 100`） | `x` / `y` / `z` / `speed`（`0 ~ 12`，默认 `0`）、`radius-spread`（布尔，开启时扩散取事件半径一半）、`anchor` |
 
-### 20. `room_actions`
+### 22. `room_actions`
 
 对指定作用域内的玩家批量执行通用 [动作格式](../../format/action-format.md)（仅允许 9 种安全动作：`message`、`action_bar`、`title`、`sound`、`particle`、`effect`、`player_command`、`console_command`、`op_command`）。
 

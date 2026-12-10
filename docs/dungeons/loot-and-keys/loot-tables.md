@@ -17,6 +17,21 @@ Store tables in `loot/<id>.yml`. See [chest presets](chest-tiers-and-traps.md) f
 | `key-id` | `null` | Run-bound [key](keys-and-extraction.md), `[a-z0-9_-]{1,64}`. |
 | `dungeon-only` | `false` | Recursively remove on exit. |
 
+## EnchantmentSlots rewards
+
+Use the normal ItemFormat™ fields in a chest, room reward, or completion table:
+
+```yaml
+entries:
+  expansion_scroll:
+    weight: 4
+    item:
+      hook-plugin: EnchantmentSlots
+      hook-item: 'extra-slot;;A'
+```
+
+Use `extra-slot`, `deenchant`, or `remove-slot` before `;;`. After it, use the case-sensitive filename without `.yml` from EnchantmentSlots' `extra_slot_items/`, `deenchant_items/`, or `remove_slot_items/` respectively. UltimateDungeon uses the configured item and its EnchantmentSlots metadata. If the requested item cannot be found, the normal ItemFormat™ fallback is stone. Reload UltimateDungeon after changing the EnchantmentSlots item definitions.
+
 ## Dynamic item generation
 
 Draw a tier from the [quality profile](loot-qualities.md). Apply durability, enchantments, attributes, quality-level MythicChanger changes, item-level changes, and finally reapply key and dungeon-only PDC markers.

@@ -34,12 +34,23 @@ plugins/UltimateDungeon/
 │   ├── greyward/                   # Bundled Greyward pack (same structure)
 │   └── custom_dungeon.zip          # ZIP pack with pack.yml at the root
 └── general_configs/                # Standalone content (no manifest; models/ unsupported)
-    ├── block-geometry.json         # Optional geometry for standalone definitions
-    ├── mob_qualities/              # Bundled default.yml is used if id: default is missing
-    ├── profiles/
+    ├── rooms/
+    ├── themes/
+    ├── terrains/
+    ├── objectives/
+    ├── encounters/
+    ├── entities/
+    ├── mob_qualities/
+    ├── loot_qualities/
+    ├── chest_tiers/
     ├── loot/
-    └── powers/
+    ├── powers/
+    ├── room_events/
+    ├── affixes/
+    └── profiles/
 ```
+
+At startup, the plugin creates any missing standalone content directories without adding example configs or overwriting existing files.
 
 ## The 15 content directories
 

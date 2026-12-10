@@ -36,12 +36,23 @@ plugins/UltimateDungeon/
 │   ├── greyward/                   # 内置内容包：灰垣旧城（目录结构同上）
 │   └── custom_dungeon.zip          # 压缩包形式的内容包（根目录直接含 pack.yml）
 └── general_configs/                # 散装地牢配置目录（无需 pack.yml，支持除 models/ 外的子目录）
-    ├── block-geometry.json         # 可选：散装来源的方块几何补充定义
-    ├── mob_qualities/              # 若全局未定义 id: default，自动回退读取 JAR 内置 default.yml
-    ├── profiles/
+    ├── rooms/
+    ├── themes/
+    ├── terrains/
+    ├── objectives/
+    ├── encounters/
+    ├── entities/
+    ├── mob_qualities/
+    ├── loot_qualities/
+    ├── chest_tiers/
     ├── loot/
-    └── powers/
+    ├── powers/
+    ├── room_events/
+    ├── affixes/
+    └── profiles/
 ```
+
+插件启动时会补齐 `general_configs/` 下缺失的一级目录，不会写入示例配置或覆盖已有文件。
 
 ---
 

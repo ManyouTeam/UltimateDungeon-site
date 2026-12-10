@@ -6,7 +6,7 @@
 * `config.yml` 的 `display-models` 节：DisplayMotion 总开关和每局部件预算，见[3D 展示模型与动画](../dungeons/display-models.md)。
 * `languages/`：语言文件目录（默认包含 `en_US.yml` 与 `zh_CN.yml`）。在 `config.yml` 中通过 `config-files.language` 设置默认语言，并支持 `per-player-language`。关于个人语言与高级消息格式，见[高级语言管理](../features/advanced-language-managment.md)。
 * `pack/`：地牢内容包目录。每个内容包可以是包含 `pack.yml` 的文件夹或 `.zip` 压缩包，详见[内容包与目录结构](../dungeons/content-packs/README.md)。首次启动时会自动安装默认包 `pack/mossdeep/`。
-* `general_configs/`：散放地牢配置目录。与 `pack/` 共用同一份内容注册表，适合存放自定义或覆写的散装地牢配置。
+* `general_configs/`：散放地牢配置目录。与 `pack/` 共用同一份内容注册表，适合存放自定义或覆写的散装地牢配置。插件启动时会自动补齐缺失的一级内容子目录，不会写入示例配置或覆盖已有文件。
 * `menus/`：物品栏菜单文件目录，详见[菜单系统配置](../menus/menus.md)。
 * `items/`：通过 `/dungeon saveitem` 保存的物品，可在 ItemFormat 中按 ID 引用。
 * `previews/`：通过 `/dungeon template layout` 导出的地牢布局。

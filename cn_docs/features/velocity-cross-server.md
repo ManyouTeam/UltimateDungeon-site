@@ -16,7 +16,7 @@ Velocity 负责队伍路由：玩家在入口服创建队伍并执行 `/dungeon 
    在 Velocity、入口服及所有副本服的进程环境变量中设置相同的 `ULTIMATEDUNGEON_NODE_TOKEN`（值为 32 至 128 位随机 URL 安全字符）。
 
 4. **统一内容包与共享事务目录**
-   入口服与所有副本服需配置**完全相同**的 UltimateDungeon 内容包（`pack/` 与 `general_configs/`）以及相同的 `debuild-item-method` 背包编码。同时配置一个已创建且可写的绝对共享目录用于保存背包事务（`shared-inventory-directory`）。入口服保存的选物方案也写入该目录的 `loadouts/`；副本服在背包同步插件完成登录同步后，重新按档案校验所选槽位。若此前已上线运行过单服版本，请先停止写入、处理完旧的待结事务，再将已有的背包奖励、完成记录和 `loadouts/`（如有）迁移到该目录。使用门票或金币时，相关经济插件的数据也应在各后端间共享。
+   入口服与所有副本服需配置**完全相同**的 UltimateDungeon 内容包（`pack/` 与 `general_configs/`）以及相同的 `debuild-item-method` 背包编码。同时配置一个已创建且可写的绝对共享目录用于保存背包事务（`shared-inventory-directory`）。入口服保存的选物方案也写入该目录的 `loadouts/`；副本服在背包同步插件完成登录同步后，重新按档案校验所选槽位。若此前已上线运行过单服版本，请先停止写入、处理完旧的待结事务，再将已有的背包奖励、完成记录和 `loadouts/`（如有）迁移到该目录。使用门票或金币时，相关经济插件的数据也应在各后端间共享。若配置了 FlipCard / SpinToWin 奖励界面，请在**入口服**安装对应插件（副本服通过共享背包目录记录奖励）；若使用了 `room_archeology`，请在**副本服**安装支持 `ArcheologyExcavateEvent` 的 CustomArcheology 构建及 PacketEvents。
 
 5. **配置跨服背包同步插件（`network.sync-provider`）**
    各 Paper 后端需安装同一个跨服背包同步插件并共享后端存储，将 `config.yml` 中的 `network.sync-provider` 设为对应的提供者 ID（当前内置提供者为 `husksync`，其他同步插件可通过开发者接口注册接入）。副本服的等待区应禁止掉落、拾取和其他修改背包的玩法。

@@ -195,5 +195,5 @@ on-encounter-damage:
 * [Power 挂载、触发与执行顺序](README.md)
 * [内置触发器完整索引（53 个）](triggers.md)
 * [通用能力参考（25 种）](abilities.md)
-* [房间流程、交互与战斗能力（20 种）](room-abilities.md)
+* [房间流程、交互与战斗能力（22 种）](room-abilities.md)
 * [房间高级控制能力（4 种操作层详解）](room-advanced-abilities.md)

@@ -19,6 +19,7 @@ Reference items directly with `hook-plugin` and `hook-item` in [ItemFormat™](.
 * ExecutableItems
 * Nexo
 * CraftEngine
+* [EnchantmentSlots](../dungeons/loot-and-keys/loot-tables.md#enchantmentslots-rewards)
 
 You can also use [ItemBridge](../format/itembridge.md) as a custom item provider.
 
@@ -53,6 +54,8 @@ Run-opening prices support only the default Vault currency and vanilla experienc
 * **PlaceholderAPI:** Resolves third-party placeholders in language text, menus, the HUD, and other text.
 * **DisplayMotion 0.5.0 (Paper only, requires PacketEvents):** Renders packet-based 3D display models and rotation or skeletal animations at dungeon room `modelSockets`. Supports `.yml`, `.bbmodel`, and `.bdengine` assets. See [3D display models and animation](../dungeons/display-models.md).
 * **MythicTotem:** Enables the `room_totem` ability inside protected dungeons. Supports inline 2D/3D recipes registered via `ExternalTotemManager` as well as passive named MythicTotem recipes. See [Build a totem in a protected dungeon](../dungeons/powers/mythic-totem.md).
+* **FlipCard and SpinToWin:** Open [reward menus after a dungeon exit](../dungeons/profiles/pools-and-rules.md#completion-and-room-reward-menus).
+* **CustomArcheology:** `room_archeology` places single-use excavation points whose loot can be carried out. Install the matching CustomArcheology 2.3.1 build with excavation instance IDs and its PacketEvents dependency on the dungeon server.
 
 ## Indirect integrations
 

@@ -49,7 +49,7 @@ Leave or extract when permitted: anywhere in `anywhere` mode, or within the extr
 
 ### `/dungeon rewards`
 
-Claim dungeon rewards that were not delivered or were placed in the pending queue. Leave enough space in your inventory first.
+Claim dungeon rewards that were not delivered or were placed in the pending queue, and open queued FlipCard or SpinToWin reward menus outside a dungeon. Leave enough space in your inventory first when claiming item rewards.
 
 * Permission: `ultimatedungeon.use`.
 

@@ -289,7 +289,7 @@
 
 ## 相关页面
 
-* [房间流程、交互与战斗能力（20 种基础 `room_*`）](room-abilities.md)
+* [房间流程、交互与战斗能力（22 种基础 `room_*`）](room-abilities.md)
 * [房间高级控制能力（4 种高级 `room_*` 操作层详解）](room-advanced-abilities.md)
 * [选择器、条件与事件修改器](conditions-and-modifiers.md)
 * [内置触发器完整索引（53 个）](triggers.md)
