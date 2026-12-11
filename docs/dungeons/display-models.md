@@ -33,7 +33,7 @@ A lantern may use three display parts; a large windmill can use more than 180. P
 | `random-parts-per-run` | `512` | Integer `0–4096` | Shared budget for random sockets (`fixed: false`). Later sockets are skipped once the budget is exhausted. |
 | `fixed-parts-per-run` | `256` | Integer `0–4096` | Shared budget for fixed sockets (`fixed: true`), such as landmark windmills. At `0`, startup preloading is skipped too. |
 
-Both a single room and a single model file are capped at **256 parts**. Run `/dungeon reload` after editing the settings. On upgrade, an existing `display-models.yml` remains in effect until you add the `display-models` section to `config.yml`. Copy your old values into the new section; from then on, only that section is read.
+Both a single room and a single model file are capped at **256 parts**. Run `/dungeon reload` after editing the settings.
 
 ## Add a model to a content pack
 

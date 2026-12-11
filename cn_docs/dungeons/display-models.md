@@ -44,7 +44,7 @@ display-models:
 | `fixed-parts-per-run` | 整数 | `256` | `0 ~ 4096` | 每场副本中，所有**固定重要插槽**（`fixed: true`，如地标风车）共享的部件总预算。设为 `0` 时也会跳过开局预加载。 |
 
 {% hint style="tip" %}
-除了每场副本的总预算外，**单个房间硬性上限为 `256` 个部件**，且单个模型文件本身最多只能包含 `256` 个部件。修改后执行 `/dungeon reload`。升级后若 `config.yml` 里尚无 `display-models` 节，旧的 `display-models.yml` 仍然生效。把旧值复制到新节后，插件只读取 `config.yml` 中这一节。
+除了每场副本的总预算外，**单个房间硬性上限为 `256` 个部件**，且单个模型文件本身最多只能包含 `256` 个部件。修改后执行 `/dungeon reload`。
 {% endhint %}
 
 ---
