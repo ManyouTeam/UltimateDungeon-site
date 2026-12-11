@@ -53,7 +53,7 @@ instances:
   block-writes-per-tick: 1500
   poi-labels: true
   chat:
-    enabled: false
+    enabled: true
     # toggle | isolated | opt_in
     mode: toggle
     auto-join: true
@@ -158,7 +158,7 @@ hud:
 | `instances.maximum-active` | `2` | 单台服务端允许同时运行的最大副本实例数量 |
 | `instances.block-writes-per-tick` | `1500` | 地牢生成与清理时每 tick 写入的最大方块数预算，用于平滑分帧放置建筑 |
 | `instances.poi-labels` | `true` | 是否显示宝箱、祭坛、撤离点与机关控制点上方的 `TextDisplay` 悬浮标签 |
-| `instances.chat` | 默认关闭（`enabled: false`） | [副本与队伍聊天](../features/party-and-extraction.md#副本与队伍聊天)全局默认设置，可在地牢档案顶层 `chat:` 逐项覆盖 |
+| `instances.chat` | 默认开启（`enabled: true`） | [副本与队伍聊天](../features/party-and-extraction.md#副本与队伍聊天)全局默认设置，可在地牢档案顶层 `chat:` 逐项覆盖 |
 | `instances.void-fall` | 默认传回安全点，不扣血 | 虚空坠落保护的全局设置；[副本档案可逐项覆盖](../dungeons/profiles/entry-and-economy.md#虚空坠落保护void-fall) |
 | `instances.world-border` | 自动包围整局地牢，不缩圈 | 副本世界边界与缩圈的全局默认设置；[副本档案可逐项覆盖](../dungeons/profiles/world-border.md) |
 | `instances.blocked-commands` | 见上表 | 玩家在副本隔离背包期间禁止执行的命令标签列表（不带 `/`；写裸命令名也会同时拦截带插件命名空间前缀的变体如 `plugin:ec`） |

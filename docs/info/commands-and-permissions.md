@@ -76,7 +76,7 @@ Validate all packs (`pack/`) and standalone definitions (`general_configs/`) asy
 
 * Permission: `ultimatedungeon.reload` (included in `ultimatedungeon.admin`).
 
-### `/dungeon admin <operation> [player]`
+### `/dungeon admin <operation> [player] [seconds]`
 
 Inspect or manage active runs and restore player inventories.
 
@@ -88,14 +88,19 @@ Operations without a player argument:
 * `/dungeon admin minimap-pack`: Regenerate the minimap resource pack ZIP with the current `hud.minimap.preset` from `config.yml` and print its path.
 * `/dungeon admin chatspy`: Toggle monitoring of run chat on this server. Requires `ultimatedungeon.admin.chatspy`.
 
-Operations that require an online `<player>`:
+Operations with an online player target. In game, omit `[player]` to target yourself. From the console, specify a player.
 
-* `/dungeon admin status <player>`: Show detailed status for the player's run.
-* `/dungeon admin locate <player>`: Show coordinates of all extraction points in the player's dungeon world.
-* `/dungeon admin leave <player>`: Settle the target's run as an early extraction and send them out.
-* `/dungeon admin abort <player>`: Force-abort the target's run.
-* `/dungeon admin recover <player>`: Restore the player's original inventory if they are outside a run but still have a pending inventory transaction.
-* `/dungeon admin endevent <player>`: End the room event in the target's current room without stopping the run.
+* `/dungeon admin status [player]`: Show detailed status for the player's run.
+* `/dungeon admin locate [player]`: Show coordinates of all extraction points in the player's dungeon world.
+* `/dungeon admin leave [player]`: Settle the target's run as an early extraction and send them out.
+* `/dungeon admin abort [player]`: Force-abort the target's run.
+* `/dungeon admin recover [player]`: Restore the player's original inventory if they are outside a run but still have a pending inventory transaction.
+* `/dungeon admin endevent [player]`: End the room event in the target's current room without stopping the run.
+* `/dungeon admin addtime [player] <seconds>`: Add time to the player's entire run.
+* `/dungeon admin removetime [player] <seconds>`: Subtract time from the player's entire run.
+* `/dungeon admin settime [player] <seconds>`: Set the player's run to exactly this much time remaining.
+
+For example, `/dungeon admin addtime 60` adds a minute to your run. The target must be online and active or extracting in a dungeon on that server. Add and remove accept `1`–`3600` seconds; set accepts `0`–`3600`. Remaining time is capped at one hour. On success, teammates in the dungeon see the actual change and the new remaining time. Setting or reducing it to zero causes the run to time out.
 
 Permission: `ultimatedungeon.admin`.
 

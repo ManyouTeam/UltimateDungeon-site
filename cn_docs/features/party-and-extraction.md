@@ -12,7 +12,9 @@
 
 ## 副本与队伍聊天
 
-在 `config.yml` 中设置 `instances.chat.enabled: true` 即可启用地牢独立聊天系统。副本进行期间，同局在线队员（包括倒地与留场旁观的队员）均可在专属副本频道内收发消息；开启 `allow-party-outside-run` 后，副本外的同队玩家也可使用队伍频道。在 Velocity 跨服模式下，大厅队伍频道在 Entry 入口服本地运行，副本频道在该局所在的 Worker 副本服本地运行，无需代理转发。
+副本与队伍聊天默认开启。副本进行期间，同局在线队员（包括倒地与留场旁观的队员）可使用本局的专属频道；开启 `allow-party-outside-run` 后，副本外的同队玩家也可使用队伍频道。在 Velocity 模式下，大厅队伍频道留在 Entry 入口服，副本频道留在该局所在的 Worker 副本服。
+
+如果现有 `config.yml` 已将 `instances.chat.enabled` 设为 `false`，该服务器的全局设置仍为关闭。
 
 ### 命令与快捷前缀
 
@@ -34,7 +36,7 @@ chat:
 
 | 字段 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `enabled` | 布尔 | `false` | 是否启用副本/队伍聊天系统 |
+| `enabled` | 布尔 | `true` | 是否启用副本/队伍聊天系统 |
 | `mode` | 字符串 | `toggle` | 频道模式：`toggle`（可自由切换，进本初始频道由 `auto-join` 决定）、`opt_in`（始终从公屏开始，手动切入）、`isolated`（副本内强制走本局频道） |
 | `auto-join` | 布尔 | `true` | 仅在 `toggle` 模式下生效；设为 `true` 时进本自动切入副本频道，离场自动恢复公屏 |
 | `hide-external-chat` | 布尔 | `false` | 副本内默认是否屏蔽外部玩家的公屏聊天 |

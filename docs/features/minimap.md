@@ -8,11 +8,11 @@ Set `hud.minimap.preset` in `config.yml`.
 
 | Mode | Requirements | Display | Resource pack | BossBar |
 | --- | --- | --- | --- | --- |
-| `shader` (default) | Paper 26.3 and Minecraft 26.3 client (protocol 777) | Smooth pixel map in the upper right; its side is 30% of the window's shorter dimension | Generated ZIP | Uses neither the BossBar, ActionBar, nor hotbar |
+| `shader` (default) | Paper and a matching Minecraft client; built-in assets for 26.3 and 26.4 | Smooth pixel map in the upper right; its side is 30% of the window's shorter dimension | Generated ZIP | Uses neither the BossBar, ActionBar, nor hotbar |
 | `resource_pack` | Paper 1.20+ through 26.3; no shaders required | Bitmap-font map in a BossBar title, with single-pixel scrolling and player offsets | Generated ZIP | Uses one bar, which can share the objective title |
 | `unicode` | Paper or Spigot | Text compass or multiline character grid | None | BossBar or sidebar |
 
-A shader preset falls back to `unicode` for clients other than 26.3 or on servers other than Paper 26.3. Spigot falls back for both pack-based modes.
+A shader preset falls back to `unicode` when the client's protocol differs from Paper's or the shader transport fails. Spigot falls back for both pack-based modes. After upgrading from 26.3 to 26.4, replace the old shader pack: the generated ZIP now includes a 26.4 overlay for text shaders and the post-processing effect.
 
 ## Set up the shader minimap
 
@@ -28,7 +28,7 @@ A shader preset falls back to `unicode` for clients other than 26.3 or on server
 3. Find `plugins/UltimateDungeon/resourcepack/ultimatedungeon-shader-minimap-pack.zip`. Serve it via `resource-pack` in `server.properties`, or put it in the client's `resourcepacks/` and enable it in the client.
 4. **Coexisting with other shader-modifying plugins or resource packs:** The shader minimap modifies vanilla `assets/minecraft/shaders/core/text.vsh` and `text.fsh`. If another plugin or resource pack on your server also modifies those two files (such as CraftEngine or custom font/UI shader packs), loading both packs separately will overwrite one another. Use either of the following approaches:
    * **Option A: Merge the shaders manually (keep the `shader` minimap)**
-     1. Extract `plugins/UltimateDungeon/resourcepack/ultimatedungeon-shader-minimap-pack.zip` and copy its entire `assets/ultimatedungeon/` directory into the other plugin's resource pack (if that pack uses `overlays` in `pack.mcmeta` for 26.3+, make sure the paths match the active overlay).
+     1. Extract `plugins/UltimateDungeon/resourcepack/ultimatedungeon-shader-minimap-pack.zip` and copy its `assets/ultimatedungeon/` directory into the other plugin's resource pack. On 26.4, use the post effect in `shader_26_4/assets/ultimatedungeon/post_effect/minimap.json` in place of the base effect. In the examples below, use `#ifdef AFFECTED_BY_FOG_AND_LIGHT` on 26.4 to guard both the `#include` and the call, in the text shaders the client actually loads.
      2. Open the active `assets/minecraft/shaders/core/text.vsh` in the other pack, add the include before `void main()`, and call the minimap vertex hook at the top of `void main()`:
         ```glsl
         #include <ultimatedungeon:minimap_vertex.glsl>

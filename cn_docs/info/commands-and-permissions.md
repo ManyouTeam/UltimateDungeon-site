@@ -80,7 +80,7 @@
 
 * 所需权限：`ultimatedungeon.reload`（包含于 `ultimatedungeon.admin`）。
 
-### `/dungeon admin <操作> [player]`
+### `/dungeon admin <操作> [玩家] [秒数]`
 
 管理员用于查看、干预运行中的副本与恢复玩家背包。
 
@@ -90,14 +90,19 @@
   * `/dungeon admin audit`：查看最近的管理员操作审计记录。
   * `/dungeon admin minimap-pack`：立即按当前 `config.yml` 中的 `hud.minimap.preset` 重新生成小地图资源包 ZIP 并输出文件路径。
   * `/dungeon admin chatspy`：开关本服副本聊天旁听，需要 `ultimatedungeon.admin.chatspy`。
-* 需要指定在线玩家 `<player>` 的操作：
-  * `/dungeon admin status <player>`：查看该玩家所在副本的详细运行状态。
-  * `/dungeon admin locate <player>`：查看该玩家所在副本世界的所有撤离点坐标。
-  * `/dungeon admin leave <player>`：将目标玩家按提前撤离结算并送出副本。
-  * `/dungeon admin abort <player>`：强制中止目标玩家所在的副本。
-  * `/dungeon admin recover <player>`：当玩家未在副本中但仍有待恢复的背包事务时，恢复其原始背包。
-  * `/dungeon admin endevent <player>`：强制结束目标玩家当前房间正在进行的房间事件，副本继续。
+* 以在线玩家为目标的操作：游戏内可省略 `[玩家]`，默认自己；控制台必须指定玩家。
+  * `/dungeon admin status [玩家]`：查看该玩家所在副本的详细运行状态。
+  * `/dungeon admin locate [玩家]`：查看该玩家所在副本世界的所有撤离点坐标。
+  * `/dungeon admin leave [玩家]`：将目标玩家按提前撤离结算并送出副本。
+  * `/dungeon admin abort [玩家]`：强制中止目标玩家所在的副本。
+  * `/dungeon admin recover [玩家]`：当玩家未在副本中但仍有待恢复的背包事务时，恢复其原始背包。
+  * `/dungeon admin endevent [玩家]`：强制结束目标玩家当前房间正在进行的房间事件，副本继续。
+  * `/dungeon admin addtime [玩家] <秒数>`：给玩家所在的整局副本加时。
+  * `/dungeon admin removetime [玩家] <秒数>`：扣除玩家所在的整局副本的剩余时间。
+  * `/dungeon admin settime [玩家] <秒数>`：把玩家所在的整局副本的剩余时间设为指定秒数。
 * 所需权限：`ultimatedungeon.admin`。
+
+例如，`/dungeon admin addtime 60` 给自己所在的整局副本加一分钟。时间指令的目标须在线，且仍在本服副本中活动或正在撤离。加减时间接受 `1`–`3600` 秒，设置接受 `0`–`3600` 秒。剩余时间最多 1 小时。操作成功后，副本内的队员会看到实际增减秒数和当前剩余时间。设为或扣至 0 时，本局会按超时结算。
 
 ### `/dungeon template <子命令>`
 

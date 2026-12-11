@@ -12,7 +12,9 @@ Only the **party leader** can start through `/dungeon start` or a menu's `start-
 
 ## Dungeon and party chat
 
-Enable the dedicated chat system by setting `instances.chat.enabled: true` in `config.yml`. During a run, all online members of that run—including downed and spectating players—can communicate in an isolated run channel. When `allow-party-outside-run` is enabled, grouped players outside a run can also use a private party channel. In Velocity mode, lobby party chat runs locally on the entry server and run chat runs locally on the assigned worker server, with no proxy forwarding required.
+Dungeon and party chat are enabled by default. During a run, online members—including downed and spectating players—can use the run's private channel. With `allow-party-outside-run` enabled, grouped players outside a run can use party chat. In Velocity mode, lobby party chat stays on the entry server and run chat stays on the assigned worker server.
+
+An existing `instances.chat.enabled: false` in `config.yml` still disables chat by default for that server.
 
 ### Commands and quick prefixes
 
@@ -34,7 +36,7 @@ chat:
 
 | Field | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `enabled` | Boolean | `false` | Enables run and party chat. |
+| `enabled` | Boolean | `true` | Enables run and party chat. |
 | `mode` | String | `toggle` | Channel mode: `toggle` (players can switch; initial channel uses `auto-join`), `opt_in` (always starts in public chat), or `isolated` (forces run chat inside the dungeon). |
 | `auto-join` | Boolean | `true` | Used by `toggle` mode; automatically switches players into run chat on entry and restores public chat on exit. |
 | `hide-external-chat` | Boolean | `false` | Whether public chat from outside the run is hidden by default while inside a dungeon. |

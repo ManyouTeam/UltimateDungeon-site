@@ -20,13 +20,13 @@
 
 | 模式 (`preset`) | 适用服务端与客户端 | 画面效果 | 是否需要资源包 | 占用 BossBar 吗？ |
 | :--- | :--- | :--- | :--- | :--- |
-| **`shader`（默认推荐）** | **Paper 26.3** + **MC 26.3 客户端**（协议 777） | 屏幕**右上角独立 2D 高清像素小地图**，边长自动适配窗口短边的 30%，丝滑无抖动 | 需要（插件自动生成 ZIP） | **完全不占用** BossBar / ActionBar / 手持栏 |
+| **`shader`（默认推荐）** | **Paper + 同协议客户端**；内置资源包适配 26.3 和 26.4 | 屏幕**右上角独立 2D 高清像素小地图**，边长自动适配窗口短边的 30%，丝滑无抖动 | 需要（插件自动生成 ZIP） | **完全不占用** BossBar / ActionBar / 手持栏 |
 | **`resource_pack`** | **Paper**（支持 1.20+ ~ 26.3，无需着色器） | 嵌入在 BossBar 标题里的 **2D 位图字体小地图**，支持 1 像素级平滑滚动和玩家自定义偏移 | 需要（插件自动生成 ZIP） | 占用或复用 1 条 BossBar（可与目标文字共用一行） |
 | **`unicode`** | **Paper 与 Spigot 通用** | 纯文字单行罗盘 `[▲ N] N:■ E:▪ S:· W:? ◎▶NE`，或计分板多行字符网格 | **不需要** | 复用 1 条 BossBar，或放到侧边栏计分板 |
 
 {% hint style="info" %}
 **自动兼容降级机制**：
-* 如果服务端开了 `preset: shader`，但某位玩家用非 26.3 客户端进服，或服务器本身不是 Paper 26.3，系统会自动为该玩家降级到 `unicode` 模式，不会出现乱码。
+* Paper 服务端与客户端协议不一致，或着色器发包不可用时，会降级为 `unicode`。从 26.3 升到 26.4 后请换用新生成的资源包，旧 ZIP 不含 26.4 的文字着色器和后处理覆盖层。
 * 如果服务端是 **Spigot**，无论填 `shader` 还是 `resource_pack`，都会自动降级为 `unicode` 模式。
 {% endhint %}
 
@@ -34,7 +34,7 @@
 
 ## 新手快速配置指南（按模式分步操作）
 
-### 方案 A：着色器小地图（`shader`，Paper 26.3 推荐）
+### 方案 A：着色器小地图（`shader`）
 
 1. 打开 `plugins/UltimateDungeon/config.yml`，确认以下几项（新版默认已开启）：
    ```yaml
@@ -51,7 +51,7 @@
    * **普通服务器 / 单机测试**：将该 ZIP 通过 `server.properties` 的 `resource-pack` 下发给玩家，或者让玩家放入本地客户端 `resourcepacks/` 文件夹并在游戏内“资源包”菜单手动启用。
    * **与其他修改着色器的插件/资源包共存**：着色器小地图会修改原版 `assets/minecraft/shaders/core/text.vsh` 与 `text.fsh`。若服务器同时使用了其他同样修改这两个文件的插件或资源包（如 CraftEngine、自定义字体/UI 着色器包等），直接同时挂载会导致互相覆盖，可按以下两种方式解决：
      * **方式一：手动合并着色器（保留 `shader` 高清小地图）**
-       1. 解压 `plugins/UltimateDungeon/resourcepack/ultimatedungeon-shader-minimap-pack.zip`，将其中的 `assets/ultimatedungeon/` 整个目录复制到另一方的资源包中（若对方资源包通过 `pack.mcmeta` 的 `overlays` 针对 26.3 等版本覆盖了着色器，需确认路径与版本匹配）。
+       1. 解压 `plugins/UltimateDungeon/resourcepack/ultimatedungeon-shader-minimap-pack.zip`，将 `assets/ultimatedungeon/` 复制到另一方的资源包。26.4 下，用 `shader_26_4/assets/ultimatedungeon/post_effect/minimap.json` 替换基础版后处理文件；在实际加载的文字着色器里，用 `#ifdef AFFECTED_BY_FOG_AND_LIGHT` 同时包住下面示例中的 `#include` 和小地图调用。
        2. 打开对方资源包内实际生效的 `assets/minecraft/shaders/core/text.vsh`，在 `void main()` 之前添加头文件引入，并在 `void main()` 开头加入小地图入口拦截：
           ```glsl
           #include <ultimatedungeon:minimap_vertex.glsl>
@@ -89,7 +89,7 @@
 
 ---
 
-### 方案 B：BossBar 资源包小地图（`resource_pack`，适用于非 26.3 的 Paper 服）
+### 方案 B：BossBar 资源包小地图（`resource_pack`，不使用着色器）
 
 1. 打开 `plugins/UltimateDungeon/config.yml`，修改为：
    ```yaml
@@ -230,7 +230,7 @@ hud:
 | 配置键 | 默认值 | 有效范围 / 说明 |
 | :--- | :--- | :--- |
 | `enabled` | `true` | 小地图总开关 |
-| `preset` | `shader` | `shader`（Paper 26.3）、`resource_pack`（Paper BossBar 位图）或 `unicode`（通用纯文本） |
+| `preset` | `shader` | `shader`（Paper 屏幕小地图）、`resource_pack`（Paper BossBar 位图）或 `unicode`（通用纯文本） |
 | `unicode-full-mode` | `compass` | `unicode` 模式下 `{dungeon_minimap}` 的渲染形态：`compass`（单行罗盘）或 `grid`（字符网格） |
 | `auto-generate-pack` | `true` | 启动时自动在 `resourcepack/` 下生成对应模式的资源包 ZIP（版本一致时跳过重复生成） |
 | `hidden-bar-color` | `green` | 仅 `resource_pack` 模式：将指定颜色的 BossBar 进度条贴图变为透明；可选 `pink`/`blue`/`red`/`green`/`yellow`/`purple`/`white`/`none` |
