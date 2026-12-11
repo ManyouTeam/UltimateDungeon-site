@@ -41,7 +41,7 @@
   * [🎒入场、背包与经济](dungeons/profiles/entry-and-economy.md)
   * [⛰️背景地形配置（terrains）](dungeons/profiles/terrain.md)
   * [🏗️布局、子地牢与多层结构](dungeons/profiles/layout-and-floors.md)
-  * [离散洞穴与自由挖掘](dungeons/profiles/scattered-caves.md)
+  * [⛏️离散洞穴与自由挖掘](dungeons/profiles/scattered-caves.md)
   * [🌐世界边界与缩圈](dungeons/profiles/world-border.md)
   * [🎲主题池、目标池与撤离规则](dungeons/profiles/pools-and-rules.md)
   * [🧩房间绑定、内联事件与 HUD](dungeons/profiles/rooms-and-hud.md)

@@ -1,4 +1,4 @@
-# 离散洞穴与自由挖掘
+# ⛏️离散洞穴与自由挖掘
 
 用 `layout.topology: scattered_cave` 把房间散布在岩层里。再按需要开启 `block-interaction`，让玩家自己挖通道。两项功能可以独立使用，传统布局也可以开启自由挖掘。
 

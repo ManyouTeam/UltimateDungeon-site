@@ -1,4 +1,4 @@
-# Scattered caves and mining
+# ⛏️ Scattered caves and mining
 
 Use `layout.topology: scattered_cave` to scatter rooms through rock. Enable `block-interaction` separately to let players dig their own routes. Traditional layouts can also enable block interaction.
 

@@ -41,7 +41,7 @@
   * [🎒 Entry, inventories, and economy](dungeons/profiles/entry-and-economy.md)
   * [⛰️ Background terrain (terrains)](dungeons/profiles/terrain.md)
   * [🏗️ Layouts, sub-dungeons, and multiple floors](dungeons/profiles/layout-and-floors.md)
-  * [Scattered caves and mining](dungeons/profiles/scattered-caves.md)
+  * [⛏️ Scattered caves and mining](dungeons/profiles/scattered-caves.md)
   * [🌐 World borders and shrinking zones](dungeons/profiles/world-border.md)
   * [🎲 Theme pools, objective pools, and extraction](dungeons/profiles/pools-and-rules.md)
   * [🧩 Room bindings, inline events, and the HUD](dungeons/profiles/rooms-and-hud.md)
