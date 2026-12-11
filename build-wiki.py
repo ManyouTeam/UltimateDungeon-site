@@ -235,7 +235,7 @@ def build(output):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · UltimateDungeon</title>
 <link rel="icon" href="{relative(current, Path("icon.png"))}">
-<link rel="stylesheet" href="{relative(current, Path("style.css"))}?v=nav-2">
+<link rel="stylesheet" href="{relative(current, Path("style.css"))}?v=setup-1">
 <link rel="stylesheet" href="{relative(current, Path("wiki.css"))}">
 <script src="{relative(current, Path("wiki.js"))}" defer></script>
 <body class="wiki-page">
