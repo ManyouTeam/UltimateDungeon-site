@@ -158,7 +158,7 @@ hud:
 | `instances.maximum-active` | `2` | Maximum simultaneous runs on one server |
 | `instances.block-writes-per-tick` | `1500` | Block-write budget per tick during construction and cleanup |
 | `instances.poi-labels` | `true` | Show floating `TextDisplay` labels above chests, altars, extraction points, and controls |
-| `instances.chat` | Enabled (`enabled: true`) | Global defaults for [dungeon and party chat](../features/party-and-extraction.md#dungeon-and-party-chat); overridable per profile under `chat:` |
+| `instances.chat` | Enabled (`enabled: true`) | Global defaults for [dungeon and party chat](../dungeons/dungeon-chat.md); overridable per profile under `chat:` |
 | `instances.void-fall` | Teleport to safety without damage | Default void-fall protection; [profiles can override individual settings](../dungeons/profiles/entry-and-economy.md#void-fall-protection-void-fall) |
 | `instances.world-border` | Enclose the full layout without shrinking | Default [world border and shrinking-zone settings](../dungeons/profiles/world-border.md), overridable per profile |
 | `instances.blocked-commands` | See the example above | Blocked command labels while a player's inventory is isolated. Omit `/`. A bare name also matches namespaced variants such as `plugin:ec`. |

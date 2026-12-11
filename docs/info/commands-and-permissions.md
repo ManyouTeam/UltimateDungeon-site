@@ -37,7 +37,7 @@ Start a dungeon run.
 
 ### `/dungeon chat [message | mute-global]`
 
-Short form: `/dungeon c`. Switch between run/party chat and public chat, send one private message, or toggle external public chat muting for the current run. See [Dungeon and party chat](../features/party-and-extraction.md#dungeon-and-party-chat).
+Short form: `/dungeon c`. Switch between run/party chat and public chat, send one private message, or toggle external public chat muting for the current run. See [Dungeon and party chat](../dungeons/dungeon-chat.md).
 
 * Permission: `ultimatedungeon.chat` (inherited from `ultimatedungeon.use`; in-game only).
 

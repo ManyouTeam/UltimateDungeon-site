@@ -59,7 +59,7 @@ begin_channel:
 
 Sets stage `complete`, releases the room lock, and cleans up remaining event mobs unless `keep-encounter: true`. Optional `label` sets the completed control text; `unlock: true` unlocks the room's `reward` chest. Both Boolean options default to false.
 
-Set `reward-ui: 'flipcard:<id>'` or `'spintowin:<id>'` to earn one menu opening per active player present when the room is first completed. The menu opens after a successful exit and inventory restoration. See [completion and room reward menus](../profiles/pools-and-rules.md#completion-and-room-reward-menus).
+Set `reward-ui: 'flipcard:<id>'` or `'spintowin:<id>'` to earn one menu opening per active player present when the room is first completed. The menu opens after a successful exit and inventory restoration. See [Completion and room reward menus](../loot-and-keys/reward-menus.md).
 
 ```yaml
 complete_room:
@@ -147,119 +147,11 @@ unlock_crypt:
 
 ### `room_trade`
 
-Only runs under `on-flow-interact` while the room is not `complete`. Choose either a virtual shop with `offers` or a direct exchange with `material`, `amount`, and `table`.
+Only runs under `on-flow-interact` while the room is not `complete`. Supports two mutually exclusive modes:
+* **Virtual merchant shop (`offers`):** Vanilla trading UI with dual costs, ItemFormat™ or loot-table outputs, use limits, XP rewards, run-loot restrictions, weighted `rolls`, and difficulty/depth filters.
+* **Direct exchange (`material` + `amount` + `table`):** Atomically deducts run-loot materials and awards items from a loot table.
 
-#### Virtual merchant (`offers`)
-
-Opens the vanilla merchant interface. Optional `title` defaults to empty and supports player placeholders and colors. With `per-player: true` (default), offers are generated deterministically from the run seed and player UUID, and uses are tracked per player; false shares stock and limits. Define `1–27` offers. Optional `rolls` is an integer or a `'min~max'` / `'min-max'` range in `0–27`. Optional `then` runs when at least one valid offer opens, `else` when none do.
-
-| Offer field | Default | Rules |
-| --- | --- | --- |
-| `cost` | Required | Non-air Bukkit `material` and `amount` (integer or `'min~max'` / `'min-max'`, capped by the material's stack size) |
-| `cost2` | None | Optional second cost with the same format |
-| `item` / `table` | Exactly one | Build [ItemFormat™](../../format/itemformat-tm/README.md), or roll a `loot/` table once per offer at the run's `rarityPercent` and `difficulty` and take its first result |
-| `max-uses` | `-1` | `-1–1000`, `-1` means unlimited and `0` counts as one |
-| `xp-reward` | `false` | Vanilla merchant XP orb on confirmation |
-| `run-loot-only` | `true` | Require both cost slots to carry current-run loot tags |
-| `weight` | `1` | Non-guaranteed draw weight `1–10000` |
-| `guaranteed` | `false` | If `rolls` is configured, a qualifying offer is always added without using a roll |
-| `unique` | `true` | Remove after drawing; false allows variants from repeated rolls |
-| `min-difficulty` / `max-difficulty` | `0` / `0` | `0–100`; zero is unrestricted. Positive max must be at least min. |
-| `min-depth` | `0` | `0–64`; zero-based `layout.floors` order. A non-layered dungeon is depth zero. |
-
-Apply difficulty and depth filters first. Without `rolls`, stock every qualifying offer, ignoring `guaranteed`, `weight`, and `unique`. With rolls, add qualifying guaranteed offers, roll how many others to draw, and sample by weight, removing only unique draws. Output items receive the current-run loot tag. `on-room-trade` fires on each confirmed trade, not when opening the window.
-
-```yaml
-deep_merchant:
-  type: room_trade
-  title: '&6Deepwell Merchant · Relic Market'
-  per-player: true
-  rolls: '2~3'
-  offers:
-    # 1. Guaranteed supplies: no roll spent; outside emeralds accepted, three uses, grants XP
-    steady_apple:
-      guaranteed: true
-      cost:
-        material: EMERALD
-        amount: '3~5'
-      item:
-        material: GOLDEN_APPLE
-        amount: 2
-      max-uses: 3
-      xp-reward: true
-      run-loot-only: false
-
-    # 2. Dual-cost trade on floor 2 and deeper, difficulty 2–10
-    reliquary_forge:
-      weight: 3
-      unique: true
-      min-depth: 1
-      min-difficulty: 2
-      max-difficulty: 10
-      cost:
-        material: DIAMOND
-        amount: '2~4'
-      cost2:
-        material: GOLD_INGOT
-        amount: 6
-      table: mossdeep_reliquary
-      max-uses: 1
-      run-loot-only: true
-
-    # 3. Mystery item: multiple draws reroll the table and price
-    mystery_trinket:
-      weight: 5
-      unique: false
-      cost:
-        material: GOLD_INGOT
-        amount: '4~8'
-      table: mossdeep_common
-      max-uses: 2
-      run-loot-only: true
-
-    # 4. High-difficulty trade: difficulty 5 and above
-    abyss_relic:
-      weight: 2
-      min-difficulty: 5
-      cost:
-        material: NETHERITE_SCRAP
-        amount: 1
-      cost2:
-        material: EMERALD
-        amount: '8~12'
-      table: mossdeep_boss_loot
-      max-uses: 1
-      xp-reward: true
-      run-loot-only: true
-  then:
-    greet:
-      type: room_sound
-      sound: minecraft:entity.villager.trade
-  else:
-    closed:
-      type: room_message
-      message: '&7The merchant has no offers for you today.'
-```
-
-#### Direct exchange (`material` + `amount` + `table`)
-
-Atomically deducts `amount` (`1–2304`) of the Bukkit `material` tagged as current-run loot and awards items from `table`. All three fields and `then` are required. Lack of materials or inventory space invokes optional `else` without consuming anything.
-
-```yaml
-merchant_offer:
-  type: room_trade
-  material: GOLD_INGOT
-  amount: 8
-  table: mossdeep_reliquary
-  then:
-    thanks:
-      type: room_message
-      message: '&aTrade complete! Good luck in the deep wells.'
-  else:
-    poor:
-      type: room_message
-      message: '&cYou need 8 gold ingots from this run and enough inventory space!'
-```
+See [Dungeon virtual merchants (`room_trade`)](room-trade.md) for the full field reference, draw rules, and examples.
 
 ### `room_presence`
 
@@ -291,18 +183,12 @@ See [Build a totem in a protected dungeon](mythic-totem.md) for full examples an
 
 ### `room_archeology`
 
-In `on-flow-ready`, place a CustomArcheology block at a non-physical `anchor` POI in an empty cell. Provide the matching CustomArcheology brush through the starter kit or another in-run item source. The referenced block must have respawning disabled.
+Only under `on-flow-ready`. Places a non-respawning **CustomArcheology** block at a non-physical `anchor` POI in an empty cell, with block/explosion protection and single-use carry-out loot. Requires the matching **CustomArcheology 2.3.1** build and **PacketEvents**.
 
-```yaml
-on-flow-ready:
-  abilities:
-    ruin_dig:
-      type: room_archeology
-      anchor: excavation
-      block: suspicious_stone
-```
+* `anchor`: Non-physical `anchor` POI ID in an empty cell.
+* `block`: Non-respawning CustomArcheology block ID.
 
-Install the matching CustomArcheology 2.3.1 build and its PacketEvents dependency. Placed blocks are protected against breaking and explosions, and runs defaulting to `ADVENTURE` mode automatically switch players to `SURVIVAL` mode when a room uses a valid `room_archeology` block. Brushing a dungeon-placed block drops run loot that can be taken out on a successful exit. Each point can be excavated once per run. Resetting the room or unloading the instance removes only the blocks the dungeon placed, even if another archeology block has replaced one at the same coordinates.
+See [CustomArcheology excavation (`room_archeology`)](custom-archeology.md) for full setup, Velocity placement, and protection rules.
 
 ## Combat, effects, and actions
 

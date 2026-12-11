@@ -75,6 +75,7 @@
   * [🎁战利品条目与动态词条](dungeons/loot-and-keys/loot-tables.md)
   * [✨装备品质配置（loot_qualities）](dungeons/loot-and-keys/loot-qualities.md)
   * [🔑钥匙机关与带出规则](dungeons/loot-and-keys/keys-and-extraction.md)
+  * [🎰通关与房间奖励界面（FlipCard / SpinToWin）](dungeons/loot-and-keys/reward-menus.md)
 * [🌀词缀系统](dungeons/affixes/README.md)
   * [📜8 种词缀效果参考](dungeons/affixes/affix-effects.md)
 * [🚪房间事件与特殊房间](dungeons/room-events/README.md)
@@ -86,7 +87,12 @@
   * [🧩25 种通用能力参考](dungeons/powers/abilities.md)
   * [⚙️房间流程、交互与战斗能力](dungeons/powers/room-abilities.md)
   * [🎛️房间高级控制能力（操作层详解）](dungeons/powers/room-advanced-abilities.md)
+  * [🏪地牢虚拟商人（room_trade）](dungeons/powers/room-trade.md)
   * [🗿MythicTotem 图腾祭坛（room_totem）](dungeons/powers/mythic-totem.md)
+  * [🏺CustomArcheology 考古发掘（room_archeology）](dungeons/powers/custom-archeology.md)
+* [👥队伍、入场与撤离机制](features/party-and-extraction.md)
+* [💬副本与队伍聊天](dungeons/dungeon-chat.md)
+* [🧭副本二维小地图（HUD）](features/minimap.md)
 * [🌐地牢全局配置与外部联动](dungeons/global-options.md)
 
 ## 📍占位符
@@ -98,8 +104,6 @@
 * [🌏高级语言管理](features/advanced-language-managment.md)
 * [🎨颜色代码](features/color-code.md)
 * [💾保存物品（物品管理器）](features/saved-item-item-manager.md)
-* [👥队伍、入场与撤离机制](features/party-and-extraction.md)
-* [🧭副本二维小地图（HUD）](features/minimap.md)
 * [🌐Velocity 跨服副本部署](features/velocity-cross-server.md)
 
 ## 💻开发

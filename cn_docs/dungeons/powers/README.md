@@ -11,7 +11,7 @@ UltimateDungeon 的 **Power 引擎**负责驱动词缀效果、档案全局事�
 * [房间流程、交互与战斗能力](room-abilities.md)：**22 种**基础 `room_*` 房间能力（含 `room_trade` 商人交易、`room_totem` 与 `room_archeology` 详解）
 * [房间高级控制能力](room-advanced-abilities.md)：**4 种**高级 `room_*` 能力（`room_players`、`room_world`、`room_objects`、`room_control`）按操作层详解
 
-要在禁建地牢中让玩家摆图腾，请参阅 [MythicTotem 祭坛示例](mythic-totem.md)。
+要在禁建地牢中配置虚拟商人、图腾祭坛或考古发掘，请参阅独立专题：[地牢虚拟商人（`room_trade`）](room-trade.md)、[MythicTotem 祭坛示例](mythic-totem.md)与[CustomArcheology 考古发掘](custom-archeology.md)。
 
 如需了解随机房间事件与特殊房间的完整挂载方式，请参阅 [房间事件与特殊房间总览](../room-events/README.md)。
 
@@ -152,4 +152,7 @@ on-encounter-damage:
 * [通用能力参考（25 种）](abilities.md)
 * [房间流程、交互与战斗能力（22 种）](room-abilities.md)
 * [房间高级控制能力（4 种操作层详解）](room-advanced-abilities.md)
+* [地牢虚拟商人（`room_trade`）](room-trade.md)
+* [MythicTotem 图腾祭坛（`room_totem`）](mythic-totem.md)
+* [CustomArcheology 考古发掘（`room_archeology`）](custom-archeology.md)
 * [房间事件与特殊房间总览](../room-events/README.md)

@@ -75,6 +75,7 @@
   * [🎁 Loot entries and dynamic modifiers](dungeons/loot-and-keys/loot-tables.md)
   * [✨ Gear quality configuration (loot_qualities)](dungeons/loot-and-keys/loot-qualities.md)
   * [🔑 Key mechanisms and carry-out rules](dungeons/loot-and-keys/keys-and-extraction.md)
+  * [🎰 Completion and room reward menus (FlipCard / SpinToWin)](dungeons/loot-and-keys/reward-menus.md)
 * [🌀 Affixes](dungeons/affixes/README.md)
   * [📜 Eight affix effects](dungeons/affixes/affix-effects.md)
 * [🚪 Room events and special rooms](dungeons/room-events/README.md)
@@ -86,7 +87,12 @@
   * [🧩 25 general-purpose abilities](dungeons/powers/abilities.md)
   * [⚙️ Room flow, interaction, and combat abilities](dungeons/powers/room-abilities.md)
   * [🎛️ Advanced room controls and operations](dungeons/powers/room-advanced-abilities.md)
+  * [🏪 Dungeon virtual merchants (room_trade)](dungeons/powers/room-trade.md)
   * [🗿 MythicTotem altars (room_totem)](dungeons/powers/mythic-totem.md)
+  * [🏺 CustomArcheology excavation (room_archeology)](dungeons/powers/custom-archeology.md)
+* [👥 Parties, entry, and extraction](features/party-and-extraction.md)
+* [💬 Dungeon and party chat](dungeons/dungeon-chat.md)
+* [🧭 2D dungeon minimap (HUD)](features/minimap.md)
 * [🌐 Global dungeon options and integrations](dungeons/global-options.md)
 
 ## 📍 Placeholders
@@ -98,8 +104,6 @@
 * [🌏 Advanced language management](features/advanced-language-managment.md)
 * [🎨 Color codes](features/color-code.md)
 * [💾 Saved items and the item manager](features/saved-item-item-manager.md)
-* [👥 Parties, entry, and extraction](features/party-and-extraction.md)
-* [🧭 2D dungeon minimap (HUD)](features/minimap.md)
 * [🌐 Cross-server dungeons with Velocity](features/velocity-cross-server.md)
 
 ## 💻 Development

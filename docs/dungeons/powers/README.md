@@ -6,7 +6,7 @@ This page covers attachment, top-level fields, execution, batching, and per-abil
 
 ## Attachment and file structure
 
-To let players build a totem without enabling general building, use the [MythicTotem altar examples](mythic-totem.md).
+For standalone room-mechanic guides, see [Dungeon virtual merchants (`room_trade`)](room-trade.md), [MythicTotem altars (`room_totem`)](mythic-totem.md), and [CustomArcheology excavation (`room_archeology`)](custom-archeology.md).
 
 | Attachment | Configuration path | Allowed triggers |
 | --- | --- | --- |

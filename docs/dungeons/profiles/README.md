@@ -43,7 +43,7 @@ schema: 1
 | `navigation` | Mapping | No | Undiscovered minimap display (`DEFAULT`, `HIDDEN`, `SIGNAL`, `OUTLINE`), `show-height-indicator`, `compass-hud`, and `sonar`. See [scattered caves](scattered-caves.md#tune-loading-and-exploration). |
 | `world-border` | Mapping | No | Override [world border and shrinking zone](world-border.md) defaults. |
 | `void-fall` | Mapping | No | Override [void-fall protection](entry-and-economy.md#void-fall-protection-void-fall). |
-| `chat` | Mapping | No | Override global `instances.chat` [dungeon and party chat](../../features/party-and-extraction.md#dungeon-and-party-chat) defaults for this profile. |
+| `chat` | Mapping | No | Override global `instances.chat` [dungeon and party chat](../dungeon-chat.md) defaults for this profile. |
 | `open-prices` | Mapping | No | [Currency or XP fee](entry-and-economy.md#opening-prices-open-prices) paid by the leader. |
 | `start-actions` | Actions | No | [Actions](../../format/action-format.md) when each player is teleported in. |
 | `starter-kit` | Mapping | No | Temporary gear in `isolated` and `limited_gear`. |

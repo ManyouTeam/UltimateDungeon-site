@@ -39,7 +39,7 @@
 
 ### `/dungeon chat [消息 | mute-global]`
 
-简写 `/dungeon c`。在副本/队伍频道与公屏间切换、发送单条私密消息，或切换本局的外部公屏静音。详见[副本与队伍聊天](../features/party-and-extraction.md#副本与队伍聊天)。
+简写 `/dungeon c`。在副本/队伍频道与公屏间切换、发送单条私密消息，或切换本局的外部公屏静音。详见[副本与队伍聊天](../dungeons/dungeon-chat.md)。
 
 * 所需权限：`ultimatedungeon.chat`（默认继承自 `ultimatedungeon.use`；仅限游戏内执行）。
 

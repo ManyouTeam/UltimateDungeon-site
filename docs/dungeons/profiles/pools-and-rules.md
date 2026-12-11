@@ -68,25 +68,9 @@ Apply the filters using the chosen size and final difficulty after affixes, even
 | `encounter` | Required string ID from `encounters/*.yml`, the lowest fallback priority. |
 | `loot.chest` | Required string ID from `loot/*.yml`, used unless a floor, binding, or POI specifies a replacement. |
 | `loot.completion` | Required string ID for settlement rewards for each qualifying member on `COMPLETE`. |
+| `loot.completion-ui` | Optional bonus reward menu (`'flipcard:<id>'` or `'spintowin:<id>'`) opened after a successful exit and inventory restoration. See [Completion and room reward menus](../loot-and-keys/reward-menus.md). |
 
 The [five-level binding precedence](rooms-and-hud.md#room-bindings-room-bindings) is individual POI → template `profile` → room binding → floor default → profile default. See [Keys and carry-out rules](../loot-and-keys/keys-and-extraction.md) for keys and `dungeon-only` loot.
-
-### Completion and room reward menus
-
-Add `completion-ui` to the profile's existing `loot` section. It is an extra award; `loot.completion` still points to the item reward table.
-
-```yaml
-loot:
-  chest: ruins_chest
-  completion: ruins_clear
-  completion-ui: 'flipcard:ruins_bonus'
-```
-
-`room_finish.reward-ui` uses the same reference format, including `'spintowin:wheels/ruins_bonus'` for a SpinToWin wheel (requires ArcMenu). Use a dedicated free reward UI if players should not pay: the provider still controls prices, draws, and rewards.
-
-UltimateDungeon opens one earned menu after the player exits and their original inventory is restored. In Velocity mode, install the reward providers on the entry server; workers save the rewards there through the shared inventory directory. If a menu cannot open, or more rewards are queued, use `/dungeon rewards` outside the dungeon. Each reward grants one opening, not one draw.
-
-If the server stops while opening a menu, the reward remains under `reward-uis` in the player's inventory record. An entry marked in `reward-uis-opening` is not retried automatically. After confirming the provider did not grant a reward, stop the server and clear only that entry's opening marker to allow another attempt.
 
 ## Difficulty and affixes (`difficulty` and `affixes`)
 

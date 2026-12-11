@@ -53,8 +53,8 @@
 * **PlaceholderAPI**：在语言文本、菜单、HUD 等位置解析第三方占位符。
 * **DisplayMotion 0.5.0（需搭配 PacketEvents，仅 Paper）**：为地牢房间中的 `modelSockets` 渲染发包 3D 展示模型与旋转/骨骼动画，支持 `.yml`、`.bbmodel` 与 `.bdengine` 资产，详见[3D 展示模型与动画](../dungeons/display-models.md)。
 * **MythicTotem**：支持在禁建地牢中通过 `room_totem` 能力搭建图腾祭坛；既可通过 `ExternalTotemManager` 注册内联 2D/3D 图腾配方，也可引用 MythicTotem 本地加载的被动配方，详见[在禁建地牢里搭图腾](../dungeons/powers/mythic-totem.md)。
-* **FlipCard / SpinToWin**：可配置[出本后的翻牌或转盘奖励](../dungeons/profiles/pools-and-rules.md#通关与房间奖励界面)。
-* **CustomArcheology**：使用 `room_archeology` 放置单次发掘点并随撤离带出战利品。地牢服需安装配套的 CustomArcheology 2.3.1 构建（支持考古方块实例 ID）及 PacketEvents。
+* **FlipCard / SpinToWin**：可配置[出本后的翻牌或转盘奖励](../dungeons/loot-and-keys/reward-menus.md)。
+* **CustomArcheology**：使用 `room_archeology` 放置单次发掘点并随撤离带出战利品。地牢服需安装配套的 CustomArcheology 2.3.1 构建（支持考古方块实例 ID）及 PacketEvents，详见[CustomArcheology 考古发掘](../dungeons/powers/custom-archeology.md)。
 
 ## 间接兼容
 

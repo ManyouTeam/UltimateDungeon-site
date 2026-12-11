@@ -73,4 +73,4 @@ entries:
 | `trap.power` | `null` | Single trap Power with `on-chest-trap`. |
 | `trap.powers` | Empty | Weighted pool; takes precedence over `trap.power`. |
 
-See [chest presets](chest-tiers-and-traps.md), [loot entries and dynamic gear](loot-tables.md), [quality profiles](loot-qualities.md), and [keys and carry-out](keys-and-extraction.md).
+See [chest presets](chest-tiers-and-traps.md), [loot entries and dynamic gear](loot-tables.md), [quality profiles](loot-qualities.md), [keys and carry-out](keys-and-extraction.md), and [completion and room reward menus](reward-menus.md).

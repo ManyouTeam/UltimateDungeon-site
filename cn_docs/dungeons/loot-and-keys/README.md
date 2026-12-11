@@ -98,3 +98,4 @@ entries:
 * [🎁战利品表与动态装备](loot-tables.md)：`entries` 完整字段、`dynamic` 动态耐久/附魔/属性/MythicChanger 改写池与 EnchantmentReform 附魔品质抽取。
 * [✨战利品品质档案](loot-qualities.md)：`loot_qualities/` 品质档位定义、权重解析优先级、稀有度词缀加权算法与内置包完整示例。
 * [🔑钥匙机关与带出规则](keys-and-extraction.md)：`key-id` 副本钥匙、门锁校验、离场剥离以及与地牢档案撤离/带出规则的联动。
+* [🎰通关与房间奖励界面（FlipCard / SpinToWin）](reward-menus.md)：`loot.completion-ui` 与 `room_finish.reward-ui` 翻牌/转盘奖励界面的配置、跨服部署与异常恢复。

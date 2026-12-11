@@ -10,67 +10,7 @@
 
 只有**队长**可以执行 `/dungeon start` 或点击菜单中的 `start-dungeon` 按钮开启副本。开本时会严格校验当前队伍人数是否处于档案 `entry.party.min` ~ `entry.party.max` 区间内。
 
-## 副本与队伍聊天
-
-副本与队伍聊天默认开启。副本进行期间，同局在线队员（包括倒地与留场旁观的队员）可使用本局的专属频道；开启 `allow-party-outside-run` 后，副本外的同队玩家也可使用队伍频道。在 Velocity 模式下，大厅队伍频道留在 Entry 入口服，副本频道留在该局所在的 Worker 副本服。
-
-如果现有 `config.yml` 已将 `instances.chat.enabled` 设为 `false`，该服务器的全局设置仍为关闭。
-
-### 命令与快捷前缀
-
-* `/dungeon chat`（简写 `/dungeon c`）：在当前私密频道（副本/队伍）与公屏之间切换。
-* `/dungeon chat <消息>` 或 `@消息`：不改变当前默认频道，直接发送一条副本或队伍消息。前缀仅在存在可用频道时生效；不确定当前状态时建议使用命令，避免误发公屏。
-* `!消息`：处于私密频道时临时发送一条公屏消息（`isolated` 模式下普通玩家不可用）。
-* `/dungeon chat mute-global`：在本局内切换是否屏蔽外部玩家的公屏消息（系统公告以及绕过服务端聊天事件直接广播的第三方消息不受影响）。
-
-### 配置项与档案级覆写
-
-全局默认值位于 `config.yml` 的 `instances.chat` 节；任意地牢档案也可在 `profiles/<id>.yml` 顶层添加 `chat:` 节按需覆写单项设置（重载后的档案配置从下一局生效）：
-
-```yaml
-chat:
-  enabled: true
-  mode: isolated
-  hide-external-chat: true
-```
-
-| 字段 | 类型 | 默认值 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `enabled` | 布尔 | `true` | 是否启用副本/队伍聊天系统 |
-| `mode` | 字符串 | `toggle` | 频道模式：`toggle`（可自由切换，进本初始频道由 `auto-join` 决定）、`opt_in`（始终从公屏开始，手动切入）、`isolated`（副本内强制走本局频道） |
-| `auto-join` | 布尔 | `true` | 仅在 `toggle` 模式下生效；设为 `true` 时进本自动切入副本频道，离场自动恢复公屏 |
-| `hide-external-chat` | 布尔 | `false` | 副本内默认是否屏蔽外部玩家的公屏聊天 |
-| `allow-party-outside-run` | 布尔 | `true` | 副本外已组队（至少 2 人）时是否允许使用队伍频道 |
-| `dungeon-prefix` | 字符串 | `'@'` | 公屏状态下快捷发往副本/队伍频道的前缀；设为 `''` 禁用（不能含空白字符、不能以 `/` 开头，且不能与 `global-prefix` 重叠） |
-| `global-prefix` | 字符串 | `'!'` | 私密频道下快捷发往公屏的前缀；设为 `''` 禁用（校验规则同上） |
-| `format` | 字符串 | 见 `config.yml` | 副本内普通/倒地队员消息格式（**必须包含 `{message}`**） |
-| `spectator-format` | 字符串 | 见 `config.yml` | 副本内旁观队员消息格式（**必须包含 `{message}`**） |
-| `party-format` | 字符串 | 见 `config.yml` | 副本外队伍频道消息格式（**必须包含 `{message}`**） |
-| `log-to-console` | 布尔 | `true` | 是否在控制台输出聊天审计日志；设为 `false` 关闭 UltimateDungeon 自身审计（服务端或第三方插件的命令日志仍可能记录 `/dungeon chat <消息>` 参数） |
-| `cooldown-ms` | 整数 | `500` | 发言冷却毫秒数（`>= 0`，设为 `0` 关闭冷却） |
-
-### 消息格式与占位符
-
-`format`、`spectator-format` 与 `party-format` 支持以下占位符：
-
-| 占位符 | 说明 |
-| :--- | :--- |
-| `{player}` | 发言玩家名 |
-| `{message}` | 发言正文（单条上限 256 个字符，控制字符会被替换为空格） |
-| `{room}` | 发言者当前所在房间显示名（来自档案 `room-names`，队伍频道为空） |
-| `{floor}` | 发言者当前所在楼层名称（多层地牢生效，否则为空） |
-| `{role}` | 玩家身份：`Leader`（队长）、`Member`（队员）或 `Spectator`（旁观者） |
-| `{profile}` | 当前地牢档案 ID（队伍频道为 `party`） |
-| `{run}` | 当前副本实例 ID（队伍频道为队长 UUID） |
-
-* 只有拥有 `ultimatedungeon.chat.color` 权限的玩家才能在正文中使用 `&0`–`&f` 和 `&#RRGGBB` 颜色代码；玩家输入的正文不解析 MiniMessage 标签，防止格式注入。
-
-### 权限、管理员旁听与开发者事件
-
-* `ultimatedungeon.chat`：允许向副本或队伍频道发言（默认由 `ultimatedungeon.use` 继承）。
-* `ultimatedungeon.chat.bypass`：允许在 `isolated` 强隔离副本内向公屏发言，并免疫外部公屏静音。
-* `ultimatedungeon.admin.chatspy`：管理员可在所在服务器执行 `/dungeon admin chatspy` 实时开关副本聊天旁听。
-* **开发者事件**：插件开发者可在主线程监听可取消的 [`DungeonChatEvent`](../develop/events.md)，以拦截投递（同时阻止旁听与审计）、修改正文或缩小收件人范围（额外加入的非本局玩家不会收到消息）。
+> 副本内私密频道、副本外队伍频道、快捷前缀与管理员旁听详见独立页面：[💬副本与队伍聊天](../dungeons/dungeon-chat.md)。
 
 ---
 

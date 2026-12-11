@@ -53,7 +53,7 @@ schema: 1
 | `navigation` | 映射节 | 否 | 未探索洞穴小地图显示（`DEFAULT` / `HIDDEN` / `SIGNAL` / `OUTLINE`）、高度差指示（`show-height-indicator`）、罗盘导航栏（`compass-hud`）与声呐脉冲（`sonar`），见[离散洞穴与自由挖掘](scattered-caves.md#调整加载战斗和导航) |
 | `world-border` | 映射节 | 否 | 局部覆盖 `config.yml` 的副本世界边界与缩圈参数，见[世界边界与缩圈](world-border.md) |
 | `void-fall` | 映射节 | 否 | 局部覆盖 `config.yml` 的虚空坠落保护动作与高度阈值，见[入场、背包与经济](entry-and-economy.md#虚空坠落保护void-fall) |
-| `chat` | 映射节 | 否 | 局部覆盖 `config.yml` 的 `instances.chat` 副本独立聊天配置，见[副本与队伍聊天](../../features/party-and-extraction.md#副本与队伍聊天) |
+| `chat` | 映射节 | 否 | 局部覆盖 `config.yml` 的 `instances.chat` 副本独立聊天配置，见[副本与队伍聊天](../dungeon-chat.md) |
 | `open-prices` | 映射节 | 否 | 向队长收取的开本金币/经验点费用，见[入场、背包与经济](entry-and-economy.md#开本费用open-prices) |
 | `start-actions` | 动作节 | 否 | 每位队员传送入场时执行的通用[动作格式](../../format/action-format.md)，见[入场、背包与经济](entry-and-economy.md#start-actions入场动作) |
 | `starter-kit` | 映射节 | 否 | `isolated` 与 `limited_gear` 发放的本局临时起始装备，见[入场、背包与经济](entry-and-economy.md#starter-kit起始装备) |
