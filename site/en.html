@@ -18,7 +18,7 @@
 <header class="header">
 <div class="wrap bar">
 <a class="brand" href="#top"><img alt="" height="40" src="icon.png" width="40"/><span>UltimateDungeon</span></a>
-<nav aria-label="Site navigation"><a href="#features">Features</a><a href="#expeditions">Built-in Dungeons</a><a href="docs/index.html">Documentation</a><a class="nav-start" href="https://www.spigotmc.org/resources/ultimatedungeon-procedural-extraction-dungeons-26-3-only.141375/">Download</a><a class="language-switch" data-language-switch="" href="index.html?lang=zh" hreflang="zh-CN" lang="zh-CN">简体中文</a></nav>
+<nav aria-label="Site navigation"><a href="#features">Features</a><a href="#expeditions">Built-in Dungeons</a><a href="docs/index.html">Documentation</a><div class="nav-controls"><a class="nav-start" href="https://www.spigotmc.org/resources/ultimatedungeon-procedural-extraction-dungeons-26-3-only.141375/">Download</a><details class="language-menu"><summary class="language-switch" lang="en">Language</summary><div class="language-options"><a data-language-switch href="index.html?lang=zh" lang="zh-CN" hreflang="zh-CN">简体中文</a><span lang="en" aria-current="true">English</span></div></details></div></nav>
 </div>
 </header>
 <main id="main">
@@ -30,7 +30,7 @@
 <h1 id="title">Procedural extraction dungeons.<span>Make them your server’s <wbr/><span class="title-phrase">main game.</span></span></h1>
 <p class="hero-desc"><strong>UltimateDungeon</strong> is an extraction roguelike plugin for Paper and Spigot. Pair it with your own progression outside the dungeon to give players a reason to keep returning. The core gameplay has <strong>zero required plugin dependencies</strong> and runs without FAWE or PacketEvents. Play <strong>Mossdeep</strong> and <strong>Greyward</strong> right away, then use content packs to build as many new dungeons as you like.</p>
 <ul aria-label="Core features" class="hero-badges">
-<li><i aria-hidden="true" class="sprite bolt-icon"></i>No plugin dependencies</li><li><i aria-hidden="true" class="sprite dice-icon"></i>Randomized runs</li><li><i aria-hidden="true" class="sprite chest-icon"></i>Loadouts and extraction</li><li><i aria-hidden="true" class="sprite grid-icon"></i>Tick-budgeted block placement</li><li><i aria-hidden="true" class="sprite scroll-icon"></i>Data-driven content packs</li>
+<li><i aria-hidden="true" class="sprite bolt-icon"></i>Zero Deps</li><li><i aria-hidden="true" class="sprite dice-icon"></i>Random Runs</li><li><i aria-hidden="true" class="sprite chest-icon"></i>Gear &amp; Extraction</li><li><i aria-hidden="true" class="sprite grid-icon"></i>Batched Builds</li><li><i aria-hidden="true" class="sprite scroll-icon"></i>Data-Driven Packs</li>
 </ul>
 <div class="actions"><a class="button primary" href="https://www.spigotmc.org/resources/ultimatedungeon-procedural-extraction-dungeons-26-3-only.141375/"><i aria-hidden="true" class="sprite key-icon"></i>Get the plugin</a><a class="button secondary" href="#expeditions"><i aria-hidden="true" class="sprite map-icon"></i>Explore built-in dungeons</a></div>
 </div>
@@ -38,7 +38,7 @@
 </section>
 <div class="platform">
 <div class="wrap platform-inner">
-<p><b><i aria-hidden="true" class="sprite grid-icon"></i>Minecraft 26.3</b><span>Supported server version</span></p>
+<p><b><i aria-hidden="true" class="sprite grid-icon"></i>Minecraft 26.3-26.4</b><span>Supported server version</span></p>
 <p><b><i aria-hidden="true" class="sprite scroll-icon"></i>Paper / Purpur / Spigot</b><span>Folia is not supported</span></p>
 <p><b><i aria-hidden="true" class="sprite bolt-icon"></i>Java 25</b><span>Runtime</span></p>
 <p><b><i aria-hidden="true" class="sprite portal-icon"></i>Standalone / Velocity</b><span>Standalone and proxy deployment</span></p>
@@ -193,7 +193,7 @@
 <a class="button secondary" href="docs/index.html">Read the docs</a>
 </div>
 <ol class="steps">
-<li><div><h3>Install the server plugin</h3><p>Use Paper, Purpur or Spigot for Minecraft 26.3 and Java 25. Put <code>UltimateDungeon-*.jar</code> in <code>plugins/</code> and restart. Folia is not supported.</p></div></li>
+<li><div><h3>Install the server plugin</h3><p>Use Paper, Purpur or Spigot for Minecraft 26.3-26.4 and Java 25. Put <code>UltimateDungeon-*.jar</code> in <code>plugins/</code> and restart. Folia is not supported.</p></div></li>
 <li><div><h3>Start a built-in dungeon</h3><p>Run <code>/dungeon start</code> for Mossdeep or <code>/dungeon start greyward</code> for Greyward.</p></div></li>
 <li><div><h3>Build your own dungeon</h3><p>Add a profile with a unique ID to the content pack’s <code>profiles/</code> directory. Put the pack in <code>plugins/UltimateDungeon/pack/</code>, run <code>/dungeon reload</code>, then use <code>/dungeon start &lt;dungeon-id&gt;</code>. Repeat for each new dungeon.</p></div></li>
 </ol>

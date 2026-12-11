@@ -17,7 +17,7 @@
 <header class="header">
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="icon.png" width="40" height="40" alt=""><span>UltimateDungeon</span></a>
-    <nav aria-label="站点导航"><a href="#features">插件特点</a><a href="#expeditions">副本示例</a><a href="cn_docs/index.html">中文文档</a><a class="nav-start" href="https://www.minebbs.com/resources/ultimatedungeon-only.19310/">下载</a><a class="language-switch" data-language-switch href="en.html?lang=en" lang="en" hreflang="en">English</a></nav>
+    <nav aria-label="站点导航"><a href="#features">功能</a><a href="#expeditions">内置地牢</a><a href="cn_docs/index.html">文档</a><div class="nav-controls"><a class="nav-start" href="https://www.minebbs.com/resources/ultimatedungeon-only.19310/">下载</a><details class="language-menu"><summary class="language-switch" lang="en">Language</summary><div class="language-options"><span lang="zh-CN" aria-current="true">简体中文</span><a data-language-switch href="en.html?lang=en" lang="en" hreflang="en">English</a></div></details></div></nav>
   </div>
 </header>
 <main id="main">
@@ -29,7 +29,7 @@
       <h1 id="title">搜打撤随机肉鸽地牢，<span>一个插件撑起<wbr><span class="title-phrase">全服核心玩法。</span></span></h1>
       <p class="hero-desc"><strong>UltimateDungeon</strong> 是一款面向 Paper / Spigot 的搜打撤肉鸽地牢插件。搭配你设计的局外养成，搜打撤就能成为全服的核心玩法。<strong>0 前置插件依赖</strong>，无需 FAWE 或 PacketEvents 即可运行核心玩法。内置 <strong>苔井矿谷</strong> 和 <strong>灰垣旧城</strong>，安装即可开本；也能通过内容包持续创建全新的地牢，不受内置两套的限制。</p>
       <ul class="hero-badges" aria-label="核心功能">
-        <li><i class="sprite bolt-icon" aria-hidden="true"></i>0 依赖开箱即跑</li><li><i class="sprite dice-icon" aria-hidden="true"></i>全维度肉鸽随机</li><li><i class="sprite chest-icon" aria-hidden="true"></i>搜打撤背包与撤离</li><li><i class="sprite grid-icon" aria-hidden="true"></i>分帧建图，平滑写入</li><li><i class="sprite scroll-icon" aria-hidden="true"></i>内容包数据驱动</li>
+        <li><i class="sprite bolt-icon" aria-hidden="true"></i>0 依赖开箱即跑</li><li><i class="sprite dice-icon" aria-hidden="true"></i>全维度肉鸽随机</li><li><i class="sprite chest-icon" aria-hidden="true"></i>搜打撤背包与撤离</li><li><i class="sprite grid-icon" aria-hidden="true"></i>分帧建图</li><li><i class="sprite scroll-icon" aria-hidden="true"></i>内容包数据驱动</li>
       </ul>
       <div class="actions"><a class="button primary" href="https://www.minebbs.com/resources/ultimatedungeon-only.19310/"><i class="sprite key-icon" aria-hidden="true"></i>立即获取</a><a class="button secondary" href="#expeditions"><i class="sprite map-icon" aria-hidden="true"></i>浏览内置地牢</a></div>
     </div>
@@ -37,7 +37,7 @@
 </section>
 <div class="platform">
  <div class="wrap platform-inner">
-  <p><b><i class="sprite grid-icon" aria-hidden="true"></i>Minecraft 26.3</b><span>支持的服务端版本</span></p>
+  <p><b><i class="sprite grid-icon" aria-hidden="true"></i>Minecraft 26.3-26.4</b><span>支持的服务端版本</span></p>
   <p><b><i class="sprite scroll-icon" aria-hidden="true"></i>Paper / Purpur / Spigot</b><span>不支持 Folia</span></p>
   <p><b><i class="sprite bolt-icon" aria-hidden="true"></i>Java 25</b><span>运行环境</span></p>
   <p><b><i class="sprite portal-icon" aria-hidden="true"></i>Standalone / Velocity</b><span>单服与跨服部署</span></p>
@@ -192,7 +192,7 @@
   <a class="button secondary" href="cn_docs/index.html">阅读中文文档</a>
  </div>
  <ol class="steps">
-  <li><div><h3>安装服务端插件</h3><p>使用 Minecraft 26.3 的 Paper、Purpur 或 Spigot 服务端和 Java 25。将 <code>UltimateDungeon-*.jar</code> 放入 <code>plugins/</code> 后重启。Folia 不受支持。</p></div></li>
+  <li><div><h3>安装服务端插件</h3><p>使用 Minecraft 26.3-26.4 的 Paper、Purpur 或 Spigot 服务端和 Java 25。将 <code>UltimateDungeon-*.jar</code> 放入 <code>plugins/</code> 后重启。Folia 不受支持。</p></div></li>
   <li><div><h3>进入内置地牢</h3><p>运行 <code>/dungeon start</code> 进入苔井矿谷，或运行 <code>/dungeon start greyward</code> 进入灰垣旧城。</p></div></li>
   <li><div><h3>创建自己的地牢</h3><p>在内容包的 <code>profiles/</code> 中添加带有唯一 ID 的地牢档案。把内容包放进 <code>plugins/UltimateDungeon/pack/</code>，运行 <code>/dungeon reload</code>，再用 <code>/dungeon start &lt;地牢ID&gt;</code> 开本。以后扩充新地牢，重复这一步即可。</p></div></li>
  </ol>

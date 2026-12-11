@@ -12,7 +12,7 @@ if (matchMedia('(max-width: 760px)').matches) {
   sidebar.open = false;
 }
 
-document.querySelector('.header .language-switch').addEventListener('click', () => {
+document.querySelector('[data-language-switch]').addEventListener('click', () => {
   try {
     localStorage.setItem('ud-language', english ? 'zh' : 'en');
   } catch {
