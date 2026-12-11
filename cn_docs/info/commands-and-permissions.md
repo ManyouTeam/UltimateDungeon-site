@@ -37,6 +37,12 @@
 * `/dungeon party leave`：离开当前队伍（队长离开或解散队伍视队伍状态而定）。
 * 所需权限：`ultimatedungeon.use`。
 
+### `/dungeon chat [消息 | mute-global]`
+
+简写 `/dungeon c`。在副本/队伍频道与公屏间切换、发送单条私密消息，或切换本局的外部公屏静音。详见[副本与队伍聊天](../features/party-and-extraction.md#副本与队伍聊天)。
+
+* 所需权限：`ultimatedungeon.chat`（默认继承自 `ultimatedungeon.use`；仅限游戏内执行）。
+
 ### `/dungeon status`
 
 查看当前正在进行的地牢状态、目标进度、剩余时间、难度与词缀信息（Bingo 模式下可查看盘面进度）。
@@ -83,6 +89,7 @@
   * `/dungeon admin cleanup`：清理残留/异常的副本资源。
   * `/dungeon admin audit`：查看最近的管理员操作审计记录。
   * `/dungeon admin minimap-pack`：立即按当前 `config.yml` 中的 `hud.minimap.preset` 重新生成小地图资源包 ZIP 并输出文件路径。
+  * `/dungeon admin chatspy`：开关本服副本聊天旁听，需要 `ultimatedungeon.admin.chatspy`。
 * 需要指定在线玩家 `<player>` 的操作：
   * `/dungeon admin status <player>`：查看该玩家所在副本的详细运行状态。
   * `/dungeon admin locate <player>`：查看该玩家所在副本世界的所有撤离点坐标。
@@ -142,7 +149,11 @@
 | 权限节点 | 默认值 | 说明 |
 | --- | --- | --- |
 | `ultimatedungeon.use` | `true` | 允许使用基础玩家指令与默认进入权限 |
+| `ultimatedungeon.chat` | 继承自 `ultimatedungeon.use` | 向副本或队伍频道发言 |
+| `ultimatedungeon.chat.bypass` | `false` | 在强隔离副本中使用公屏，并接收外部公屏 |
+| `ultimatedungeon.chat.color` | `false` | 在副本或队伍聊天正文中使用颜色 |
 | `ultimatedungeon.admin` | `op` | 管理员总权限，包含以下全部管理子权限 |
+| `ultimatedungeon.admin.chatspy` | 继承自 `ultimatedungeon.admin` | 旁听当前服务器的副本聊天 |
 | `ultimatedungeon.reload` | `false` | 允许执行 `/dungeon reload` |
 | `ultimatedungeon.template` | `false` | 允许使用 `/dungeon template` 并在 `/dungeon start` 中指定种子和主题 |
 | `ultimatedungeon.saveitem` | `false` | 允许执行 `/dungeon saveitem` |

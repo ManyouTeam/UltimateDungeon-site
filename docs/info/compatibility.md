@@ -29,7 +29,6 @@ Run-opening prices support only the default Vault currency and vanilla experienc
 
 * Vault (with an economy plugin)
 * PlayerPoints
-* CoinsEngine
 * ExcellentEconomy
 * UltraEconomy
 * EcoBits

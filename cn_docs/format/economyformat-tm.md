@@ -3,7 +3,7 @@
 EconomyFormat 是本插件用于描述入场收费与菜单开本费用的配置格式，应用于地牢档案的 `open-prices` 与[菜单开本按钮](../menus/menus.md#地牢开本按钮start-dungeon-与-prices)的 `prices`。
 
 {% hint style="info" %}
-**UltimateDungeon** 本身不提供经济系统。使用金币收费时，需要安装 **Vault** 及一款支持 Vault 的经济插件（如 EssentialsX、CMI、CoinsEngine 等）。经验收费则直接使用原版经验点数，无需额外插件。
+**UltimateDungeon** 本身不提供经济系统。使用金币收费时，需要安装 **Vault** 及一款支持 Vault 的经济插件（如 EssentialsX、CMI、ExcellentEconomy 等）。经验收费则直接使用原版经验点数，无需额外插件。
 {% endhint %}
 
 ## 支持的收费方式与字段

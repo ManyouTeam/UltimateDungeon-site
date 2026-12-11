@@ -1,6 +1,6 @@
 # 📣 Events
 
-UltimateDungeon provides eight custom Bukkit events in `cn.superiormc.ultimatedungeon.api`. They all extend `GameplayEvent`. Use `event.getRun()` to get a read-only `RunView` snapshot.
+UltimateDungeon provides nine custom Bukkit events in `cn.superiormc.ultimatedungeon.api`. They all extend `GameplayEvent`. Use `event.getRun()` to get a read-only `RunView` snapshot.
 
 | Event class | Cancellable | Event-specific getters | When it fires |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ UltimateDungeon provides eight custom Bukkit events in `cn.superiormc.ultimatedu
 | `DungeonRunFailEvent` | ❌ | `getOutcome()` | On timeout, a party wipe, or a system or administrator abort |
 | `DungeonSettlementEvent` | ❌ | `getPlayerId()`, `getSettlementId()`, `getOutcome()` | As each player's final inventory restoration and reward delivery starts |
 | `DungeonTimeChangeEvent` | ✅ `Cancellable` | `getDeltaSeconds()` (`long`) | When `DungeonHelper.adjustTime` or the `adjust_run_time` Power changes the time remaining |
+| `DungeonChatEvent` | ✅ `Cancellable` | `getPlayer()`, `getMessage()`, `setMessage(String)`, `getRecipients()` | Synchronously on the main thread when a player sends a run chat message. Cancelling stops delivery, ChatSpy output, and console auditing; adding recipients outside the run has no effect. |
 
 ## Listener example
 

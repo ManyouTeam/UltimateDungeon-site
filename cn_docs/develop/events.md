@@ -1,6 +1,6 @@
 # 📣事件
 
-UltimateDungeon 在 `cn.superiormc.ultimatedungeon.api` 包下提供了 8 个 Bukkit 自定义事件。所有事件均继承自 `GameplayEvent`（可通过 `event.getRun()` 获取 `RunView` 只读快照）。
+UltimateDungeon 在 `cn.superiormc.ultimatedungeon.api` 包下提供了 9 个 Bukkit 自定义事件。所有事件均继承自 `GameplayEvent`（可通过 `event.getRun()` 获取 `RunView` 只读快照）。
 
 ## 事件一览
 
@@ -14,6 +14,7 @@ UltimateDungeon 在 `cn.superiormc.ultimatedungeon.api` 包下提供了 8 个 Bu
 | `DungeonRunFailEvent` | ❌ | `getOutcome()` | 副本因超时、全员阵亡或系统/管理员中止而失败时触发 |
 | `DungeonSettlementEvent` | ❌ | `getPlayerId()`、`getSettlementId()`、`getOutcome()` | 每位玩家进入最终背包还原与奖励发放结算阶段时触发 |
 | `DungeonTimeChangeEvent` | ✅ `Cancellable` | `getDeltaSeconds()`（`long`） | 通过 `DungeonHelper.adjustTime` 或 Power `adjust_run_time` 修改副本剩余时间时触发 |
+| `DungeonChatEvent` | ✅ `Cancellable` | `getPlayer()`、`getMessage()`、`setMessage(String)`、`getRecipients()` | 玩家在副本频道发言时在主线程同步触发；取消会阻止投递、管理员旁听与控制台审计；可修改正文或缩小收件人集合（额外加入非本局玩家无效） |
 
 ## 监听示例
 

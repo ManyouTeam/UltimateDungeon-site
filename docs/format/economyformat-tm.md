@@ -3,7 +3,7 @@
 EconomyFormat defines fees in the profile's `open-prices` and a [menu's dungeon start button](../menus/menus.md#dungeon-start-buttons-start-dungeon-and-prices) `prices`.
 
 {% hint style="info" %}
-**UltimateDungeon** does not provide an economy. For currency fees, install **Vault** and a Vault-compatible economy plugin, such as EssentialsX, CMI, or CoinsEngine. Vanilla experience fees require no additional plugin.
+**UltimateDungeon** does not provide an economy. For currency fees, install **Vault** and a Vault-compatible economy plugin, such as EssentialsX, CMI, or ExcellentEconomy. Vanilla experience fees require no additional plugin.
 {% endhint %}
 
 ## Fee types and fields

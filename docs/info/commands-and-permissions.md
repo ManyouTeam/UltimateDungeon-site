@@ -35,6 +35,12 @@ Start a dungeon run.
 * `/dungeon party leave`: Leave the party. What happens when the leader leaves depends on the party's state.
 * Permission: `ultimatedungeon.use`.
 
+### `/dungeon chat [message | mute-global]`
+
+Short form: `/dungeon c`. Switch between run/party chat and public chat, send one private message, or toggle external public chat muting for the current run. See [Dungeon and party chat](../features/party-and-extraction.md#dungeon-and-party-chat).
+
+* Permission: `ultimatedungeon.chat` (inherited from `ultimatedungeon.use`; in-game only).
+
 ### `/dungeon status`
 
 View the current run's state, objective progress, time remaining, difficulty, and affixes. For Bingo, this includes board progress.
@@ -80,6 +86,7 @@ Operations without a player argument:
 * `/dungeon admin cleanup`: Clean up orphaned or invalid instance resources.
 * `/dungeon admin audit`: View recent audited administrator actions.
 * `/dungeon admin minimap-pack`: Regenerate the minimap resource pack ZIP with the current `hud.minimap.preset` from `config.yml` and print its path.
+* `/dungeon admin chatspy`: Toggle monitoring of run chat on this server. Requires `ultimatedungeon.admin.chatspy`.
 
 Operations that require an online `<player>`:
 
@@ -138,7 +145,11 @@ Convert the item in your main hand to **ItemFormat™** and write it to `plugins
 | Permission | Default | Grants |
 | --- | --- | --- |
 | `ultimatedungeon.use` | `true` | Basic player commands and default entry permission |
+| `ultimatedungeon.chat` | Inherited from `ultimatedungeon.use` | Send messages to a run or party channel |
+| `ultimatedungeon.chat.bypass` | `false` | Use public chat in isolated runs and receive external public chat |
+| `ultimatedungeon.chat.color` | `false` | Use formatting colors in dungeon and party chat |
 | `ultimatedungeon.admin` | `op` | Administrator access, including all the administrative sub-permissions below |
+| `ultimatedungeon.admin.chatspy` | Inherited from `ultimatedungeon.admin` | Monitor run chat on the current server |
 | `ultimatedungeon.reload` | `false` | `/dungeon reload` |
 | `ultimatedungeon.template` | `false` | `/dungeon template` and custom seeds and themes in `/dungeon start` |
 | `ultimatedungeon.saveitem` | `false` | `/dungeon saveitem` |

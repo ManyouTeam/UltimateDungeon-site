@@ -56,3 +56,4 @@ worker.dungeon-1=http://127.0.0.1:8764
 * A reservation waits **2 minutes** for the whole party. If a member disconnects during a run, Velocity sends them back to the original worker first to restore inventory.
 * Persist `data/allocations/` on the proxy and workers. The proxy can recover routing from its journal. Workers restore players from existing inventory transactions and automatically end runs whose instances have been lost.
 * Use `/dungeon node` on a node to inspect its status as JSON.
+* When `instances.chat` is enabled, lobby party chat stays local on the entry server and run chat stays local on the worker hosting that run—no proxy chat forwarding is required. See [Dungeon and party chat](party-and-extraction.md#dungeon-and-party-chat).

@@ -52,6 +52,21 @@ instances:
   maximum-active: 2
   block-writes-per-tick: 1500
   poi-labels: true
+  chat:
+    enabled: false
+    # toggle | isolated | opt_in
+    mode: toggle
+    auto-join: true
+    hide-external-chat: false
+    allow-party-outside-run: true
+    # Set a prefix to '' to disable it.
+    dungeon-prefix: '@'
+    global-prefix: '!'
+    format: '&#98FB98[Dungeon] &7[{room}] &f{player}&7: &f{message}'
+    spectator-format: '&#98FB98[Dungeon] &8[Spectator] &7{player}: &7{message}'
+    party-format: '&#87CEFA[Party] &f{player}&7: &f{message}'
+    log-to-console: true
+    cooldown-ms: 500
   void-fall:
     enabled: true
     min-y: auto
@@ -143,6 +158,7 @@ hud:
 | `instances.maximum-active` | `2` | Maximum simultaneous runs on one server |
 | `instances.block-writes-per-tick` | `1500` | Block-write budget per tick during construction and cleanup |
 | `instances.poi-labels` | `true` | Show floating `TextDisplay` labels above chests, altars, extraction points, and controls |
+| `instances.chat` | Disabled (`enabled: false`) | Global defaults for [dungeon and party chat](../features/party-and-extraction.md#dungeon-and-party-chat); overridable per profile under `chat:` |
 | `instances.void-fall` | Teleport to safety without damage | Default void-fall protection; [profiles can override individual settings](../dungeons/profiles/entry-and-economy.md#void-fall-protection-void-fall) |
 | `instances.world-border` | Enclose the full layout without shrinking | Default [world border and shrinking-zone settings](../dungeons/profiles/world-border.md), overridable per profile |
 | `instances.blocked-commands` | See the example above | Blocked command labels while a player's inventory is isolated. Omit `/`. A bare name also matches namespaced variants such as `plugin:ec`. |

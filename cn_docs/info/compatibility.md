@@ -29,7 +29,6 @@
 
 * Vault（需配合具体经济插件）
 * PlayerPoints
-* CoinsEngine
 * ExcellentEconomy
 * UltraEconomy
 * EcoBits
